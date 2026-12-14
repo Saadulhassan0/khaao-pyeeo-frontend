@@ -1,0 +1,176 @@
+
+/* Main background for the Corporate dashboard. */
+.corporate-dashboard {
+  background: #fff4e7;
+}
+
+/* Spacing and width behavior for the Corporate dashboard content. */
+.corporate-content {
+  padding: 35px;
+  min-width: 0;
+}
+
+/* Corporate dashboard welcome heading layout. */
+.corporate-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  color: #843f23;
+}
+
+/* Main dashboard title. */
+.corporate-welcome h1 {
+  margin: 5px 0 8px;
+  font-size: 28px;
+}
+
+/* Welcome description text. */
+.corporate-welcome p {
+  color: #765b4d;
+  margin: 0;
+}
+
+/* Small label above the main dashboard title. */
+.corporate-welcome .corporate-eyebrow {
+  color: #a16b36;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Shared appearance for company and subscription information cards. */
+.corporate-company-card,
+.corporate-subscription-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(70, 40, 20, 0.07);
+}
+
+/* Section headings inside information cards. */
+.corporate-company-card h2,
+.corporate-subscription-card h2 {
+  color: #843f23;
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+
+/* Grid layout for company and subscription information. */
+.corporate-info-grid,
+.corporate-subscription-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Aligns each information label above its value. */
+.corporate-info-grid div,
+.corporate-subscription-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Styling for information labels. */
+.corporate-info-grid span,
+.corporate-subscription-grid span {
+  color: #80695c;
+  font-size: 14px;
+}
+
+/* Styling for company and subscription values. */
+.corporate-info-grid strong,
+.corporate-subscription-grid strong {
+  color: #4b2112;
+  font-size: 16px;
+}
+
+/* Four-column layout for Corporate summary cards. */
+.corporate-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+/* Individual statistics card appearance. */
+.corporate-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(70, 40, 20, 0.07);
+}
+
+/* Icon container inside each statistics card. */
+.corporate-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  background: #fff0d8;
+  color: #843f23;
+}
+
+/* Statistics card labels. */
+.corporate-stat-card p {
+  margin: 0 0 7px;
+  color: #80695c;
+  font-size: 13px;
+}
+
+/* Statistics card values. */
+.corporate-stat-card h3 {
+  margin: 0;
+  color: #4b2112;
+  font-size: 16px;
+}
+
+/* Highlight for pending subscription status information. */
+.corporate-pending-status {
+  color: #94691b !important;
+}
+
+/* Adjusts the statistics grid for medium-sized screens. */
+@media (max-width: 1050px) {
+  .corporate-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Adjusts padding and headings for tablet and mobile screens. */
+@media (max-width: 768px) {
+  .corporate-content {
+    padding: 20px;
+  }
+
+  .corporate-welcome h1 {
+    font-size: 23px;
+  }
+
+  .corporate-company-card,
+  .corporate-subscription-card {
+    padding: 18px;
+  }
+}
+
+/* Stacks statistics and information grids on small mobile screens. */
+@media (max-width: 480px) {
+  .corporate-stats-grid,
+  .corporate-info-grid,
+  .corporate-subscription-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .corporate-stat-card {
+    padding: 16px;
+  }
+}

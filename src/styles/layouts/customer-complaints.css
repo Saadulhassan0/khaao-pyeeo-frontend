@@ -1,0 +1,157 @@
+
+.complaints-content {
+  padding: 35px;
+}
+
+.complaints-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  color: #843f23;
+}
+
+.complaints-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.complaints-header p {
+  margin: 0;
+  color: #765b4d;
+}
+
+.complaint-form-card,
+.complaint-history {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(70, 40, 20, 0.07);
+}
+
+.complaint-form-card h2,
+.complaint-history h2 {
+  color: #843f23;
+  margin: 0 0 22px;
+  font-size: 21px;
+}
+
+.complaint-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.complaint-form-card label {
+  font-weight: 600;
+  color: #4b2112;
+}
+
+.complaint-form-card select,
+.complaint-form-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddc9bb;
+  border-radius: 7px;
+  background: #fffdfb;
+  color: #4b2112;
+  font: inherit;
+  outline: none;
+}
+
+.complaint-form-card select:focus,
+.complaint-form-card textarea:focus {
+  border-color: #843f23;
+}
+
+.complaint-form-card textarea {
+  resize: vertical;
+}
+
+.complaint-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #843f23;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.complaint-submit-button:hover {
+  background: #693019;
+}
+
+.complaint-message {
+  margin: 3px 0;
+  color: #843f23;
+  font-size: 14px;
+}
+
+.complaint-empty-state {
+  padding: 35px 15px;
+  text-align: center;
+  color: #765b4d;
+}
+
+.complaint-empty-state h3 {
+  margin: 12px 0 6px;
+  color: #4b2112;
+}
+
+.complaint-empty-state p {
+  margin: 0;
+}
+
+.complaint-table-wrapper {
+  overflow-x: auto;
+}
+
+.complaint-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.complaint-table th,
+.complaint-table td {
+  padding: 13px;
+  border-bottom: 1px solid #eee2d8;
+  vertical-align: top;
+}
+
+.complaint-table th {
+  background: #fff4e7;
+  color: #843f23;
+}
+
+.complaint-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #fff0d2;
+  color: #805b16;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .complaints-content {
+    padding: 20px;
+  }
+
+  .complaints-header h1 {
+    font-size: 23px;
+  }
+
+  .complaint-form-card,
+  .complaint-history {
+    padding: 18px;
+  }
+}

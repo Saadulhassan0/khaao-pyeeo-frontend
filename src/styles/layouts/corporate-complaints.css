@@ -1,0 +1,187 @@
+
+.corporate-complaints-header {
+  margin-bottom: 25px;
+}
+
+.corporate-complaints-header > span {
+  color: #a36b35;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.corporate-complaints-header h1 {
+  margin: 8px 0;
+  color: #4b2112;
+  font-size: 28px;
+}
+
+.corporate-complaints-header p {
+  color: #806b60;
+  font-size: 14px;
+}
+
+.corporate-complaint-form-card,
+.corporate-complaint-history {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 3px 14px rgba(75, 33, 18, 0.06);
+}
+
+.corporate-complaint-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #843f23;
+}
+
+.corporate-complaint-title h2 {
+  margin: 0;
+  color: #4b2112;
+  font-size: 19px;
+}
+
+.corporate-complaint-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.corporate-complaint-form-card label {
+  margin-top: 8px;
+  color: #4b2112;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.corporate-complaint-form-card select,
+.corporate-complaint-form-card textarea {
+  width: 100%;
+  padding: 12px;
+  color: #4b2112;
+  background: #fff;
+  border: 1px solid #dfc9b8;
+  border-radius: 8px;
+  outline-color: #843f23;
+  font: inherit;
+  font-size: 14px;
+}
+
+.corporate-complaint-form-card textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.corporate-complaint-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 12px 19px;
+  margin-top: 8px;
+  color: #fff;
+  background: #843f23;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.corporate-complaint-submit:hover {
+  background: #653019;
+}
+
+.corporate-complaint-message {
+  margin: 5px 0;
+  color: #843f23;
+  font-size: 13px;
+}
+
+.corporate-complaint-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 15px;
+  color: #a36b35;
+  background: #fffaf4;
+  border: 1px dashed #e5cdb8;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.corporate-complaint-empty h3 {
+  margin: 13px 0 6px;
+  color: #4b2112;
+  font-size: 16px;
+}
+
+.corporate-complaint-empty p {
+  margin: 0;
+  color: #806b60;
+  font-size: 13px;
+}
+
+.corporate-complaint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.corporate-complaint-item {
+  padding: 17px;
+  border: 1px solid #f0dfce;
+  border-radius: 10px;
+}
+
+.corporate-complaint-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.corporate-complaint-item-heading h3 {
+  margin: 0;
+  color: #4b2112;
+  font-size: 15px;
+}
+
+.corporate-complaint-item-heading span {
+  padding: 5px 10px;
+  color: #8b641e;
+  background: #fff2d5;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.corporate-complaint-item p {
+  color: #806b60;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.corporate-complaint-item small {
+  color: #a18a7b;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .corporate-complaint-form-card,
+  .corporate-complaint-history {
+    padding: 17px;
+  }
+
+  .corporate-complaints-header h1 {
+    font-size: 23px;
+  }
+
+  .corporate-complaint-submit {
+    width: 100%;
+  }
+}

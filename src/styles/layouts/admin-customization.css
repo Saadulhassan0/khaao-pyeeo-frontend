@@ -1,0 +1,346 @@
+
+.admin-customization-page {
+  width: 100%;
+  padding: 30px;
+  color: #4b2112;
+}
+
+.admin-customization-header {
+  margin-bottom: 24px;
+}
+
+.admin-customization-header > span {
+  color: #a66a48;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.admin-customization-header h1 {
+  margin: 7px 0;
+  font-size: 27px;
+}
+
+.admin-customization-header p,
+.customization-heading p,
+.customization-list-heading p {
+  margin: 0;
+  color: #927b70;
+  font-size: 13px;
+}
+
+.customization-notice {
+  padding: 15px 18px;
+  margin-bottom: 22px;
+  border-left: 4px solid #a65b35;
+  border-radius: 7px;
+  background: #fff5ed;
+}
+
+.customization-notice strong {
+  font-size: 13px;
+}
+
+.customization-notice p {
+  margin: 5px 0 0;
+  color: #927b70;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.customization-card {
+  padding: 23px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #f0e4dc;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(75, 33, 18, 0.04);
+}
+
+.customization-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.customization-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: #914923;
+  background: #fff0e6;
+}
+
+.customization-heading h2,
+.customization-list-heading h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.customization-form {
+  display: grid;
+  gap: 16px;
+}
+
+.customization-form label,
+.customization-pricing-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.customization-form label span {
+  color: #c43e32;
+}
+
+.customization-form input,
+.customization-form textarea,
+.customization-pricing-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #eadbd2;
+  border-radius: 7px;
+  outline: none;
+  color: #4b2112;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+
+.customization-form input:focus,
+.customization-form textarea:focus,
+.customization-pricing-form input:focus {
+  border-color: #a65b35;
+}
+
+.customization-form textarea {
+  resize: vertical;
+}
+
+.customization-error {
+  margin: 0;
+  color: #c43e32;
+  font-size: 12px;
+}
+
+.customization-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.customization-primary-button,
+.customization-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customization-primary-button {
+  color: #fff;
+  background: #843f23;
+}
+
+.customization-cancel-button {
+  color: #684332;
+  background: #f5ece6;
+}
+
+.customization-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.customization-list-heading > span {
+  padding: 7px 11px;
+  border-radius: 20px;
+  color: #843f23;
+  background: #fff0e6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customization-empty {
+  padding: 30px 15px;
+  border: 1px dashed #e9d8ce;
+  border-radius: 10px;
+  text-align: center;
+  color: #927b70;
+}
+
+.customization-empty h3 {
+  margin: 10px 0 7px;
+  color: #4b2112;
+  font-size: 15px;
+}
+
+.customization-empty p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.customization-table-wrapper {
+  overflow-x: auto;
+}
+
+.customization-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.customization-table th {
+  padding: 13px 11px;
+  color: #8c7163;
+  background: #fff8f3;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.customization-table td {
+  padding: 14px 11px;
+  border-bottom: 1px solid #f2e9e3;
+  color: #725548;
+  font-size: 12px;
+}
+
+.customization-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.customization-status.active {
+  color: #28764b;
+  background: #e8f5ec;
+}
+
+.customization-status.inactive {
+  color: #916b36;
+  background: #fff3df;
+}
+
+.customization-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.customization-row-actions button,
+.customization-delete-confirm button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  color: #80502f;
+  background: #fff0e6;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.customization-row-actions .customization-delete {
+  color: #b63e35;
+  background: #fff0ee;
+}
+
+.customization-delete-confirm {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.customization-delete-confirm button {
+  color: #fff;
+  background: #843f23;
+}
+
+.customization-pricing-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.customization-settings-list {
+  margin-top: 18px;
+  border-top: 1px solid #f2e9e3;
+}
+
+.customization-settings-list > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f2e9e3;
+  font-size: 13px;
+}
+
+.customization-settings-list span {
+  flex: 1;
+}
+
+.customization-settings-list button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  color: #b63e35;
+  background: #fff0ee;
+  cursor: pointer;
+}
+
+.customization-footer {
+  margin-top: 10px;
+  color: #927b70;
+  font-size: 12px;
+}
+
+@media (max-width: 750px) {
+  .admin-customization-page {
+    padding: 18px;
+  }
+
+  .admin-customization-header h1 {
+    font-size: 22px;
+  }
+
+  .customization-card {
+    padding: 17px;
+  }
+
+  .customization-pricing-form {
+    grid-template-columns: 1fr;
+  }
+
+  .customization-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

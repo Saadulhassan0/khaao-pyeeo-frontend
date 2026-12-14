@@ -1,0 +1,140 @@
+
+.corporate-profile-content {
+  padding: 35px;
+}
+
+.corporate-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  color: #843f23;
+}
+
+.corporate-profile-header p {
+  margin: 0 0 6px;
+  color: #a16b36;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.corporate-profile-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.corporate-profile-header span {
+  color: #765b4d;
+}
+
+.corporate-profile-card {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(70, 40, 20, 0.07);
+}
+
+.corporate-profile-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #843f23;
+}
+
+.corporate-profile-title h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.corporate-profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.corporate-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.corporate-profile-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.corporate-profile-field label {
+  color: #4b2112;
+  font-weight: 600;
+}
+
+.corporate-profile-field input,
+.corporate-profile-field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddc9bb;
+  border-radius: 7px;
+  background: #fffdfb;
+  color: #4b2112;
+  font: inherit;
+  outline: none;
+}
+
+.corporate-profile-field input:focus,
+.corporate-profile-field textarea:focus {
+  border-color: #843f23;
+}
+
+.corporate-profile-field textarea {
+  resize: vertical;
+}
+
+.corporate-profile-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #843f23;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.corporate-profile-save:hover {
+  background: #693019;
+}
+
+.corporate-profile-message {
+  margin: 18px 0 0;
+  color: #397044;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .corporate-profile-content {
+    padding: 20px;
+  }
+
+  .corporate-profile-card {
+    padding: 20px;
+  }
+
+  .corporate-profile-header h1 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 520px) {
+  .corporate-profile-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .corporate-profile-field.full-width {
+    grid-column: auto;
+  }
+}

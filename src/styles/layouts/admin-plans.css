@@ -1,0 +1,287 @@
+
+.admin-plans-page {
+  width: 100%;
+  padding: 30px;
+  color: #4b2112;
+}
+
+.admin-plans-header {
+  margin-bottom: 24px;
+}
+
+.admin-plans-header > span,
+.admin-plan-label,
+.admin-plan-editor-heading span {
+  color: #a66a48;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.admin-plans-header h1 {
+  margin: 7px 0;
+  font-size: 27px;
+}
+
+.admin-plans-header p,
+.admin-plan-description {
+  color: #927b70;
+  font-size: 13px;
+}
+
+.admin-plans-notice {
+  padding: 15px 18px;
+  margin-bottom: 24px;
+  border-left: 4px solid #a65b35;
+  border-radius: 7px;
+  background: #fff5ed;
+}
+
+.admin-plans-notice strong {
+  font-size: 13px;
+}
+
+.admin-plans-notice p {
+  margin: 5px 0 0;
+  color: #927b70;
+  font-size: 12px;
+}
+
+.admin-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-plan-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #f0e4dc;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(75, 33, 18, 0.04);
+}
+
+.admin-plan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-plan-card-header h2 {
+  margin: 6px 0 0;
+  font-size: 20px;
+}
+
+.admin-plan-status {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-plan-status.active {
+  color: #28764b;
+  background: #e8f5ec;
+}
+
+.admin-plan-status.inactive {
+  color: #916b36;
+  background: #fff3df;
+}
+
+.admin-plan-description {
+  min-height: 36px;
+  line-height: 1.5;
+}
+
+.admin-plan-details {
+  padding: 14px 0;
+  border-top: 1px solid #f2e9e3;
+  border-bottom: 1px solid #f2e9e3;
+}
+
+.admin-plan-details div + div {
+  margin-top: 13px;
+}
+
+.admin-plan-details span,
+.admin-plan-prices span {
+  color: #927b70;
+  font-size: 11px;
+}
+
+.admin-plan-details p {
+  margin: 5px 0 0;
+  color: #4b2112;
+  font-size: 13px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.admin-plan-prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 15px 0;
+}
+
+.admin-plan-prices strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.admin-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-plan-actions button,
+.admin-plan-editor-actions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-plan-edit-button,
+.admin-plan-save-button {
+  color: #fff;
+  background: #843f23;
+}
+
+.admin-plan-toggle-button {
+  color: #80502f;
+  background: #fff0e6;
+}
+
+.admin-plan-editor {
+  padding: 23px;
+  margin-top: 25px;
+  background: #fff;
+  border: 1px solid #f0e4dc;
+  border-radius: 12px;
+}
+
+.admin-plan-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-plan-editor-heading h2 {
+  margin: 6px 0 0;
+  font-size: 19px;
+}
+
+.admin-plan-editor-heading > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 6px;
+  color: #80502f;
+  background: #fff0e6;
+  cursor: pointer;
+}
+
+.admin-plan-editor form {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-plan-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-plan-editor input,
+.admin-plan-editor textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #eadbd2;
+  border-radius: 7px;
+  outline: none;
+  color: #4b2112;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-plan-editor input:focus,
+.admin-plan-editor textarea:focus {
+  border-color: #a65b35;
+}
+
+.admin-plan-editor textarea {
+  resize: vertical;
+}
+
+.admin-plan-price-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.admin-plan-message {
+  margin: 0;
+  color: #c43e32;
+  font-size: 12px;
+}
+
+.admin-plan-editor-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-plan-cancel-button {
+  color: #684332;
+  background: #f5ece6;
+}
+
+.admin-plans-footer {
+  margin-top: 18px;
+  color: #927b70;
+  font-size: 12px;
+}
+
+@media (max-width: 950px) {
+  .admin-plan-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-plans-page {
+    padding: 18px;
+  }
+
+  .admin-plans-header h1 {
+    font-size: 22px;
+  }
+
+  .admin-plan-grid,
+  .admin-plan-price-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-plan-card,
+  .admin-plan-editor {
+    padding: 17px;
+  }
+}
