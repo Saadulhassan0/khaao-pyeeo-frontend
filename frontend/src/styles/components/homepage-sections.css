@@ -1,0 +1,154 @@
+@import "./homepage-sections-base.css";
+
+.footer-brand-area {
+  margin-top: 18px;
+  padding: 15px 10px;
+  border-top: 1px solid #ffffff55;
+  text-align: center;
+}
+
+.footer-brand-area img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.footer-brand-area h2 {
+  margin: 5px 0;
+  display: inline-block;
+  color: #fff;
+  font-size: 25px;
+  vertical-align: middle;
+}
+
+.footer-brand-area p {
+  margin: 5px 0;
+  color: #ffd34f;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.footer-brand-area span {
+  font-size: 13px;
+}
+
+.footer-bottom {
+  padding-top: 12px;
+  border-top: 1px solid #ffffff55;
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.footer-column a,
+.footer-social-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+}
+
+.footer-column,
+.footer-column a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .steps-grid {
+    gap: 10px;
+  }
+
+  .step-item {
+    gap: 9px;
+  }
+
+  .benefit-item {
+    padding: 12px 8px;
+    gap: 9px;
+  }
+}
+
+@media (max-width: 850px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+
+  .step-item {
+    justify-content: flex-start;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .benefit-item:nth-child(3) {
+    border-left: 0;
+  }
+
+  .benefit-item:nth-child(n + 3) {
+    border-top: 1px solid #d7a62f;
+  }
+}
+
+@media (max-width: 600px) {
+  .how-section,
+  .why-section {
+    padding: 20px 14px;
+  }
+
+  .footer-information {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .footer-column {
+    padding: 0 5px;
+  }
+
+  .footer-column + .footer-column {
+    padding-top: 16px;
+    border-top: 1px solid #ffffff80;
+    border-left: 0;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-item {
+    justify-content: flex-start;
+    border-left: 0 !important;
+    border-top: 1px solid #d7a62f;
+  }
+
+  .benefit-item:first-child {
+    border-top: 0;
+  }
+
+  .footer-brand-area h2 {
+    font-size: 21px;
+  }
+}

@@ -1,0 +1,133 @@
+@import "./admin-payments-base.css";
+
+.payment-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  color: #fff;
+  background: #843f23;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.payment-verify-btn:hover {
+  background: #6d321c;
+}
+
+.payment-completed {
+  color: #356b48;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-payments-empty {
+  padding: 45px 15px;
+  color: #92796b;
+  text-align: center;
+}
+
+.admin-payments-empty svg {
+  margin-bottom: 10px;
+}
+
+.admin-payments-empty h3 {
+  margin: 0 0 8px;
+  color: #4b2112;
+}
+
+.admin-payments-empty p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .admin-payments-page {
+    padding: 18px;
+  }
+
+  .admin-payments-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-payments-toolbar {
+    flex-direction: column;
+  }
+
+  .admin-payments-search {
+    max-width: none;
+  }
+
+  .admin-payments-toolbar select {
+    min-height: 42px;
+  }
+}
+
+.payment-note-input {
+  width: 100%;
+  min-width: 160px;
+  padding: 7px 9px;
+  border: 1px solid #e5d5c8;
+  border-radius: 6px;
+  outline: none;
+  color: #4b2112;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.payment-note-input:focus {
+  border-color: #843f23;
+}
+
+.payment-note-text {
+  color: #6d4c3b;
+  font-size: 12px;
+}
+
+.payment-status.rejected {
+  color: #8b2c2c;
+  background: #fbe4e4;
+}
+
+.payment-proof-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff0e6;
+  color: #843f23;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.payment-proof-view-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.payment-admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.payment-reject-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  color: #fff;
+  background: #b53a2f;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.payment-reject-btn:hover {
+  background: #9c2f25;
+}

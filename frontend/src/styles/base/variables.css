@@ -1,0 +1,23 @@
+:root {
+  
+  --color-primary: #8B5038;
+  --color-accent: #D7A62F;
+  --color-background: #FFF5E8;
+  --color-text: #3D2921;
+  --color-secondary: #F7EBDD;
+
+  --color-white: #FFFFFF;
+  --color-border: #E7D5C5;
+  --color-success: #32845B;
+  --color-danger: #C7463B;
+
+  --font-main: Arial, Helvetica, sans-serif;
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+
+  --shadow-card: 0 4px 16px rgba(61, 41, 33, 0.10);
+
+  --container-width: 1200px;
+}

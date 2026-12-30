@@ -1,0 +1,35 @@
+export const settingsDefaults = {
+  businessName: "",
+  phone: "",
+  email: "",
+  address: "",
+  whatsapp: "",
+  websiteTitle: "KHAAO PYEEO",
+  tagline: "Bhook Lagi? Khaao Pyeeo!",
+  aboutContent:
+    "KHAAO PYEEO brings traditional Pakistani homemade meal subscriptions to individuals, students and offices.",
+  homeContent: "",
+  brandName: "KHAAO PYEEO",
+  primaryColor: "#843f23",
+  secondaryColor: "#fff4e7",
+  heroTitle: "Delicious Homemade Food Delivered to You",
+  heroDescription: "Homemade meal subscriptions for offices, students and teams.",
+  plansHeading: "Explore Our Meal Plans",
+  plansDescription: "Choose the subscription that suits your needs.",
+  howHeading: "How It Works",
+  benefitsHeading: "Why Choose KHAAO PYEEO?",
+  jazzcashAccountTitle: "",
+  jazzcashAccountNumber: "",
+  easypaisaAccountTitle: "",
+  easypaisaAccountNumber: "",
+  bankAccountTitle: "",
+  bankAccountNumber: "",
+  bankName: "",
+  bankIban: "",
+  footerSections: [],
+  socialLinks: [],
+  footerClosing: "Good Food. Homemade Feel. Happy Meals.",
+};
+
+export const createSettingsId = () =>
+  globalThis.crypto?.randomUUID?.() || `item-${Date.now()}-${Math.random().toString(16).slice(2)}`;

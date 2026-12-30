@@ -1,0 +1,190 @@
+.corporate-subscription-content {
+  padding: 35px;
+}
+
+.corporate-subscription-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  color: #843f23;
+}
+
+.corporate-subscription-header p {
+  margin: 0 0 6px;
+  color: #a16b36;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.corporate-subscription-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.corporate-subscription-header span {
+  color: #765b4d;
+}
+
+.corporate-subscription-panel,
+.corporate-pricing-panel,
+.corporate-payment-panel {
+  padding: 25px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(70, 40, 20, 0.07);
+}
+
+.corporate-subscription-panel h2,
+.corporate-pricing-panel h2,
+.corporate-payment-panel h2 {
+  margin: 0 0 22px;
+  color: #843f23;
+  font-size: 20px;
+}
+
+.corporate-subscription-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.corporate-subscription-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.corporate-subscription-field label {
+  color: #4b2112;
+  font-weight: 600;
+}
+
+.corporate-subscription-field input,
+.corporate-subscription-field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddc9bb;
+  border-radius: 7px;
+  background: #fffdfb;
+  color: #4b2112;
+  font: inherit;
+  outline: none;
+}
+
+.corporate-subscription-field input:focus,
+.corporate-subscription-field select:focus {
+  border-color: #843f23;
+}
+
+.corporate-subscription-field small {
+  color: #80695c;
+  font-size: 12px;
+}
+
+.corporate-subscription-button {
+  margin-top: 22px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #843f23;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.corporate-subscription-button:hover {
+  background: #693019;
+}
+
+.corporate-subscription-message {
+  margin: 18px 0 0;
+  color: #397044;
+  font-size: 14px;
+}
+
+.corporate-pricing-row,
+.corporate-pricing-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee2d8;
+}
+
+.corporate-pricing-row span {
+  color: #765b4d;
+}
+
+.corporate-pricing-row strong {
+  color: #4b2112;
+}
+
+.corporate-pricing-total {
+  margin-top: 8px;
+  border-bottom: none;
+  color: #843f23;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.corporate-payment-panel > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #843f23;
+}
+
+.corporate-payment-panel h2 {
+  margin: 0;
+}
+
+.corporate-payment-pending {
+  display: inline-block;
+  margin: 15px 0 8px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #fff0d2;
+  color: #805b16;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.corporate-payment-panel p {
+  margin: 0;
+  color: #765b4d;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .corporate-subscription-content {
+    padding: 20px;
+  }
+
+  .corporate-subscription-panel,
+  .corporate-pricing-panel,
+  .corporate-payment-panel {
+    padding: 18px;
+  }
+
+  .corporate-subscription-header h1 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 520px) {
+  .corporate-subscription-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .corporate-pricing-row,
+  .corporate-pricing-total {
+    font-size: 14px;
+  }
+}
+
+.corporate-subscription-field-full {
+  grid-column: 1 / -1;
+}

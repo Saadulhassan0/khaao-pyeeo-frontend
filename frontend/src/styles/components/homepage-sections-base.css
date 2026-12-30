@@ -1,0 +1,149 @@
+.how-section {
+  width: 100%;
+  margin: 22px 0;
+  padding: 22px clamp(16px, 3vw, 48px);
+  box-sizing: border-box;
+  border: 1px solid #efd8bd;
+  background: #fff0dc;
+}
+
+.how-section .section-title,
+.why-section .section-title {
+  margin-bottom: 18px;
+}
+
+.steps-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.step-item {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+}
+
+.step-icon {
+  width: clamp(52px, 6vw, 76px);
+  height: clamp(52px, 6vw, 76px);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe5ae;
+  color: #8b3f20;
+}
+
+.step-copy {
+  min-width: 0;
+}
+
+.step-copy h3 {
+  margin: 0 0 5px;
+  color: #71351f;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-style: italic;
+}
+
+.step-copy p {
+  margin: 0;
+  font-size: clamp(12px, 1.1vw, 15px);
+  line-height: 1.5;
+}
+
+.step-arrow {
+  position: absolute;
+  right: -17px;
+  color: #8b3f20;
+  font-size: 27px;
+}
+
+.why-section {
+  width: 100%;
+  margin: 22px 0;
+  padding: 22px clamp(16px, 3vw, 48px);
+  box-sizing: border-box;
+  background: #ffe9bd;
+}
+
+.benefits-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.benefit-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 14px 12px;
+  color: #b65d08;
+}
+
+.benefit-item + .benefit-item {
+  border-left: 1px solid #d7a62f;
+}
+
+.benefit-item p {
+  margin: 0;
+  color: #3d2921;
+  font-size: clamp(12px, 1.1vw, 15px);
+  line-height: 1.5;
+}
+
+.benefit-item strong,
+.benefit-item span {
+  display: block;
+}
+
+.home-footer {
+  width: 100%;
+  margin-top: 18px;
+  padding: 22px 5% 14px;
+  box-sizing: border-box;
+  background: #793d25;
+  color: #fff5e8;
+}
+
+.footer-information {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+.footer-column {
+  padding: 0 20px;
+}
+
+.footer-column + .footer-column {
+  border-left: 1px solid #ffffff80;
+}
+
+.footer-column h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 21px;
+}
+
+.footer-column p {
+  margin: 7px 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-column p svg {
+  flex-shrink: 0;
+  color: #f5bd27;
+}

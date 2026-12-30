@@ -1,0 +1,48 @@
+import mongoose from "mongoose";
+
+const planSchema = new mongoose.Schema(
+  {
+    id: {
+      type: String,
+      unique: true,
+      sparse: true,
+      lowercase: true,
+      trim: true,
+    },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    features: {
+      type: String,
+      default: "",
+    },
+    meals: {
+      type: String,
+      default: "",
+    },
+    weeklyPrice: {
+      type: Number,
+      min: 0,
+      default: null,
+    },
+    monthlyPrice: {
+      type: Number,
+      min: 0,
+      default: null,
+    },
+    active: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { timestamps: true },
+);
+
+export default mongoose.model("Plan", planSchema);

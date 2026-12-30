@@ -1,0 +1,26 @@
+.kp-field { min-width:0; width:100%; display:grid; gap:6px; text-align:left; }
+.kp-field label { font:600 14px/1.4 system-ui; color:#4e2b1d; }
+.kp-field .auth-input-wrap, .auth-form select.kp-choices {
+ display:flex;align-items:center;width:100%;min-width:0;min-height:48px;
+ background:white;border:1px solid #d6bca8;border-radius:11px;padding:0 12px;color:#402210;
+}
+.kp-field .auth-input-wrap:focus-within {border-color:#884022;box-shadow:0 0 0 3px #efa42830}
+.kp-field .auth-input-wrap.kp-invalid { border-color:#be2032!important;box-shadow:0 0 0 1px #be2032!important; }
+.kp-field .auth-input-wrap input {
+ flex:1;min-width:0;width:100%;min-height:46px;padding:0!important;font-size:16px;
+ border:none!important;background:transparent!important;outline:none!important;box-shadow:none!important;color:#342015;
+}
+.kp-field .auth-input-wrap button { border:none; background:none; font-weight:700;color:#843f23;cursor:pointer;padding:10px 3px; }
+.kp-field small {color:#b1192e;font-size:13px}
+.auth-card .auth-form .auth-submit {background:#843f23;color:white;width:100%;min-height:46px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+.auth-card .auth-form .auth-submit:hover {background:#683018}
+.auth-form .auth-submit:disabled {opacity:.65}
+.auth-form .kp-note { font-size:14px;color:#72523f;line-height:1.5;overflow-wrap:anywhere }
+.kp-link {background:transparent;border:0;padding:10px;color:#843f23;font-weight:700;cursor:pointer}
+.kp-link:disabled {color:#816d64;cursor:default}
+.kp-check .auth-logo p {overflow-wrap:anywhere}
+.kp-check #verification-code {text-align:center;letter-spacing:.35em;font-size:22px}
+.kp-check .auth-card {max-width:460px}
+
+.kp-security {width:100%;max-width:620px;display:grid;gap:16px;background:white;padding:clamp(12px,3vw,28px);border-radius:18px;margin:16px auto;box-sizing:border-box}
+.kp-security .auth-submit {background:#843f23;color:white;border:none;border-radius:12px;min-height:46px;font-weight:700;cursor:pointer}

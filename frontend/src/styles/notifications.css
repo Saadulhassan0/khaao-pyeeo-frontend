@@ -1,0 +1,117 @@
+.kp-bar,
+.kp-links,
+.kp-notices,
+.kp-wrap,
+.kp-card,
+.kp-thread {
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+  color: #482413;
+  overflow-wrap: anywhere;
+}
+.kp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4vw;
+  background: #fffcf7;
+  border-bottom: 1px solid #eadace;
+  position: sticky;
+  top: 0;
+  z-index: 10002;
+  height: 58px;
+}
+.kp-title {
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #843f23;
+  text-decoration: none;
+}
+.kp-bar button,
+.kp-card button,
+.kp-thread button {
+  min-height: 42px;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 15px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  background: #843f23;
+  color: white;
+  margin: 4px 5px 4px 0;
+}
+.kp-card button + button {
+  background: #f8eadd;
+  color: #693217;
+}
+.kp-bar button {
+  background: none;
+  color: #843f23;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 9px;
+}
+.kp-bar .kp-menu,
+.kp-public {
+  display: none;
+}
+.kp-bell b {
+  position: absolute;
+  right: -6px;
+  top: 0;
+  background: #b42f17;
+  border-radius: 20px;
+  color: white;
+  min-width: 18px;
+  font-size: 11px;
+}
+.kp-notices,
+.kp-links {
+  position: fixed;
+  top: 58px;
+  right: 2vw;
+  max-height: calc(100dvh - 70px);
+  width: min(96vw, 390px);
+  background: white;
+  box-shadow: 0 15px 50px #33150226;
+  border-radius: 0 0 18px 18px;
+  overflow: auto;
+  padding: 18px;
+  z-index: 10001;
+}
+.kp-notices a,
+.kp-links a {
+  display: block;
+  padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  border-top: 1px solid #eadace;
+}
+.kp-notices small {
+  display: block;
+  color: #875438;
+}
+.kp-notices p {
+  white-space: pre-line;
+  max-height: 8em;
+  overflow: auto;
+  margin: 4px 0;
+}
+.kp-notices .fresh,
+.kp-links a:hover,
+.kp-notices a:hover {
+  background: #fff2df;
+  border-left: 3px solid #bf592a;
+}
+button.kp-shade {
+  position: fixed;
+  inset: 0;
+  background: #25120977;
+  z-index: 9999;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}

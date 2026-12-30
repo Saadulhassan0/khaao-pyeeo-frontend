@@ -1,0 +1,83 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.login-card {
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.login-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 5px 0 25px;
+}
+
+.login-logo img {
+  display: block;
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.login-logo h1 {
+  margin: 5px 0 7px;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.login-form label {
+  display: block;
+  margin-top: 7px;
+}
+
+.login-form .auth-input-wrap {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-form .auth-input-wrap input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.login-form .auth-password-toggle {
+  flex-shrink: 0;
+}
+
+.login-form .auth-forgot-row {
+  margin-top: 5px;
+}
+
+.login-form .auth-submit {
+  width: 100%;
+}
+
+@media (max-width: 520px) {
+  .login-page {
+    padding-top: 20px;
+    padding-bottom: 25px;
+  }
+
+  .login-card {
+    margin-top: 10px;
+  }
+
+  .login-logo img {
+    width: 74px;
+    height: 74px;
+  }
+}

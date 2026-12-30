@@ -1,0 +1,19 @@
+.auth-card .kp-google {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  flex: none;
+  margin: 18px auto 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.kp-google svg { display: block; pointer-events: none; }
+.kp-google:focus-visible { outline: 2px solid #843f23; outline-offset: 2px; }
+.kp-google:disabled { opacity: .65; cursor: wait; }

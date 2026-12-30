@@ -1,0 +1,10 @@
+.request-panel {margin: 20px 0; padding:clamp(14px,3vw,24px); border:1px solid #ead2bd; background:#fffaf3; border-radius:16px; color:#4b2112; overflow-wrap:anywhere}
+.request-panel h2 {font-size:19px; margin:10px 0}
+.request-panel article {padding:14px 0; border-top:1px solid #ead2bd}
+.request-panel p,.request-panel span {font-size:14px;line-height:1.65}
+.request-actions {display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.request-actions :is(input,select,button) {border:1px solid #e5cdb8; border-radius:9px; padding:10px; max-width:100%; background:white}
+.request-actions button {background:#843f23;color:white;cursor:pointer}
+.request-actions button:disabled {opacity:.65}
+.request-panel [role=alert]{color:#ae2828}
+.request-panel a {color:#843f23;font-weight:700}

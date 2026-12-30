@@ -1,0 +1,141 @@
+import { publish } from "../alerts/publish.js";
+import Subscription from "../models/Subscription.js";
+
+export const getMySubscriptions = async (req, res) => {
+  try {
+    const subscriptions = await Subscription.find({
+      customer: req.user._id,
+    }).populate("selectedMeals mealSchedule.meal", "name price description");
+
+    res.json({ success: true, data: subscriptions });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const getAllSubscriptions = async (req, res) => {
+  try {
+    const subscriptions = await Subscription.find()
+      .populate("customer", "name email phone")
+      .populate("selectedMeals mealSchedule.meal", "name price description");
+
+    res.json({ success: true, data: subscriptions });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const updateSubscription = async (req, res) => {
+  try {
+    const allowedStatuses = ["pending", "active", "paused", "completed", "cancelled", "expired"];
+
+    const { status, startDate, endDate } = req.body;
+
+    const updates = {};
+
+    if (status !== undefined) {
+      if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid subscription status",
+        });
+      }
+      updates.status = status;
+    }
+
+    if (startDate !== undefined) {
+      updates.startDate = startDate || null;
+    }
+
+    if (endDate !== undefined) {
+      updates.endDate = endDate || null;
+    }
+
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "No valid fields provided for update.",
+      });
+    }
+
+    const current = await Subscription.findById(req.params.id);
+    if (
+      current &&
+      new Date(updates.startDate ?? current.startDate) >=
+        new Date(updates.endDate ?? current.endDate) &&
+      (updates.endDate ?? current.endDate)
+    )
+      return res.status(400).json({ message: "End date must be after start date." });
+    const subscription = await Subscription.findByIdAndUpdate(req.params.id, updates, {
+      returnDocument: "after",
+      runValidators: true,
+    });
+
+    if (!subscription) {
+      return res.status(404).json({
+        success: false,
+        message: "Subscription not found",
+      });
+    }
+
+    await publish({
+      customer: subscription.customer,
+      kind: "subscriptions",
+      id: subscription.id,
+      title: "Subscription " + subscription.status,
+      message: subscription.planName || "Custom plan",
+    });
+    res.json({ success: true, data: subscription });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export { computeEndDate } from "../services/businessDay.js";
+import { businessDay } from "../services/businessDay.js";
+export const runExpirySweep = async () => {
+  const now = businessDay();
+
+  const expiredSubscriptions = await Subscription.find({
+    status: "active",
+    endDate: { $ne: null, $lte: now },
+  });
+
+  let expiredCount = 0;
+
+  for (const subscription of expiredSubscriptions) {
+    subscription.status = "expired";
+    subscription.expiredAt = now;
+    await subscription.save();
+    await publish({
+      customer: subscription.customer,
+      kind: "subscriptions",
+      id: subscription.id,
+      staff: true,
+      title: "Subscription expired",
+      message: subscription.planName || "Custom plan",
+    });
+    expiredCount++;
+  }
+
+  return {
+    expired: expiredCount,
+    checkedAt: now.toISOString(),
+  };
+};
+
+export const expireSubscriptions = async (req, res) => {
+  try {
+    const result = await runExpirySweep();
+    return res.json({
+      success: true,
+      message: `Expired ${result.expired} subscription(s).`,
+      data: result,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Unable to process subscription expiry.",
+    });
+  }
+};

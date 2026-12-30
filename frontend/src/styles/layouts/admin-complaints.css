@@ -1,0 +1,131 @@
+@import "./admin-complaints-base.css";
+
+.complaint-status {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #fff0e3;
+  color: #843f23;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.complaint-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.complaint-actions button,
+.complaint-modal-heading button {
+  border: none;
+  background: #fff2e8;
+  color: #843f23;
+  border-radius: 7px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.complaint-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #967f72 !important;
+}
+
+.complaint-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #24150f80;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.complaint-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 13px;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.complaint-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.complaint-modal-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.complaint-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.complaint-modal label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.complaint-modal input,
+.complaint-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e5d6ca;
+  border-radius: 8px;
+  padding: 11px;
+  font: inherit;
+  outline-color: #843f23;
+  resize: vertical;
+}
+
+.complaint-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.complaint-cancel-btn {
+  background: #f3eee9;
+  color: #604738;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .admin-complaints-page {
+    padding: 18px;
+  }
+
+  .admin-complaints-heading,
+  .complaint-table-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .complaint-add-btn {
+    align-self: flex-start;
+  }
+
+  .complaint-summary {
+    width: auto;
+  }
+
+  .complaint-search {
+    width: auto;
+  }
+
+  .complaint-table-card {
+    padding: 15px;
+  }
+}

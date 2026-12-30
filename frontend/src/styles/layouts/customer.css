@@ -1,0 +1,193 @@
+@import "./customer-base.css";
+
+@media (max-width: 850px) {
+  .customer-sidebar {
+    width: 190px;
+    min-width: 190px;
+  }
+
+  .customer-dashboard-content {
+    padding: 25px 18px;
+  }
+
+  .customer-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-dashboard {
+    flex-direction: column;
+  }
+
+  .customer-sidebar {
+    width: auto;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .customer-brand {
+    margin-bottom: 15px;
+  }
+
+  .customer-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-logout {
+    margin-top: 10px;
+  }
+
+  .customer-dashboard-content {
+    padding: 22px 14px;
+  }
+
+  .customer-welcome h1 {
+    font-size: 23px;
+  }
+
+  .customer-plan-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customer-plan-image {
+    width: 100%;
+    height: 190px;
+  }
+}
+
+.customer-welcome .customer-dashboard-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid #ead5c2;
+  border-radius: 8px;
+  background: #fffaf4;
+  color: #843f23;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.customer-dashboard-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.customer-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.subscription-pay-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9a91e;
+  color: #4b2112;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subscription-pay-button:hover {
+  background: #d9950d;
+}
+
+.verify-email-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border: 1px solid #f0d8a6;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #6d4c1f;
+}
+
+.verify-email-banner > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #b27b19;
+}
+
+.verify-email-banner strong {
+  display: block;
+  color: #5a3c12;
+  font-size: 14px;
+}
+
+.verify-email-banner p {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.verify-email-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.verify-email-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #d8b060;
+  border-radius: 8px;
+  background: #fff;
+  color: #7a5a1a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verify-email-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.verify-email-banner-message {
+  font-size: 12px;
+  color: #6d4c1f;
+}
+
+.verify-email-result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.verify-email-success,
+.verify-email-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.verify-email-success {
+  background: #e8f5ec;
+  color: #28764b;
+}
+
+.verify-email-error {
+  background: #fdecea;
+  color: #b03a2e;
+}

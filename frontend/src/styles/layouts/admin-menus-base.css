@@ -1,0 +1,182 @@
+.admin-menus-page {
+  width: 100%;
+  padding: 30px;
+  color: #4b2112;
+}
+
+.admin-menus-header {
+  margin-bottom: 24px;
+}
+
+.admin-menus-header > span {
+  color: #a66a48;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.admin-menus-header h1 {
+  margin: 7px 0;
+  font-size: 27px;
+}
+
+.admin-menus-header p,
+.admin-menu-heading p,
+.admin-menu-list-heading p {
+  margin: 0;
+  color: #927b70;
+  font-size: 13px;
+}
+
+.admin-menus-notice {
+  padding: 15px 18px;
+  margin-bottom: 22px;
+  border-left: 4px solid #a65b35;
+  border-radius: 7px;
+  background: #fff5ed;
+}
+
+.admin-menus-notice strong {
+  font-size: 13px;
+}
+
+.admin-menus-notice p {
+  margin: 5px 0 0;
+  color: #927b70;
+  font-size: 12px;
+}
+
+.admin-menu-form-card,
+.admin-menu-list-card {
+  padding: 23px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #f0e4dc;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(75, 33, 18, 0.04);
+}
+
+.admin-menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.admin-menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: #914923;
+  background: #fff0e6;
+}
+
+.admin-menu-heading h2,
+.admin-menu-list-heading h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.admin-menu-basic-fields,
+.admin-menu-day-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.admin-menu-basic-fields label,
+.admin-menu-day-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-menu-basic-fields label span,
+.admin-menu-day-fields label span {
+  color: #c43e32;
+}
+
+.admin-menu-basic-fields input,
+.admin-menu-basic-fields select,
+.admin-menu-day-fields input {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #eadbd2;
+  border-radius: 7px;
+  outline: none;
+  color: #4b2112;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-menu-basic-fields input:focus,
+.admin-menu-basic-fields select:focus,
+.admin-menu-day-fields input:focus {
+  border-color: #a65b35;
+}
+
+.admin-menu-assignment-title {
+  margin: 24px 0 15px;
+  font-size: 14px;
+}
+
+.admin-menu-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.admin-menu-primary-button,
+.admin-menu-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-menu-primary-button {
+  color: #fff;
+  background: #843f23;
+}
+
+.admin-menu-cancel-button {
+  color: #684332;
+  background: #f5ece6;
+}
+
+.admin-menu-error {
+  margin: 12px 0 0;
+  color: #c43e32;
+  font-size: 12px;
+}
+
+.admin-menu-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.admin-menu-list-heading > span {
+  padding: 7px 11px;
+  border-radius: 20px;
+  color: #843f23;
+  background: #fff0e6;
+  font-size: 12px;
+  font-weight: 600;
+}

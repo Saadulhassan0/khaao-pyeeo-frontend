@@ -1,0 +1,162 @@
+@import "./homepage-base.css";
+
+.home-plan-card > img {
+  width: calc(100% - 16px);
+  height: clamp(110px, 12vw, 190px);
+  margin: 8px 8px 0;
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.plan-card-content {
+  padding: 10px 12px 15px;
+  text-align: center;
+}
+
+.plan-card-content h3 {
+  margin: 0 0 5px;
+  color: #71351f;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-style: italic;
+}
+
+.plan-card-content p {
+  min-height: 36px;
+  margin: 0 0 10px;
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.4;
+}
+
+.plan-button {
+  width: 90%;
+  min-height: 36px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .home-navbar {
+    gap: 12px;
+  }
+
+  .home-nav-links {
+    gap: 13px;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .home-hero {
+    padding: 25px 3%;
+  }
+
+  .plan-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-plan-card > img {
+    height: clamp(130px, 19vw, 200px);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-navbar {
+    flex-wrap: wrap;
+  }
+
+  .home-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 260px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(27px, 4vw, 36px);
+  }
+
+  .hero-image {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-navbar {
+    padding: 10px 4%;
+  }
+
+  .home-brand {
+    font-size: 17px;
+  }
+
+  .home-brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-nav-links {
+    gap: 12px;
+  }
+
+  .home-nav-links a {
+    font-size: 12px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 10px;
+    padding: 24px 18px;
+  }
+
+  .hero-image {
+    min-height: 210px;
+  }
+
+  .home-plans {
+    padding: 12px 14px;
+  }
+
+  .plan-card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .home-plan-card > img {
+    height: 190px;
+  }
+
+  .plan-card-content p {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-brand {
+    font-size: 15px;
+  }
+
+  .nav-login {
+    padding: 8px 15px;
+  }
+
+  .home-nav-links {
+    gap: 9px;
+  }
+
+  .home-nav-links a {
+    font-size: 11px;
+  }
+
+  .hero-content h1 {
+    font-size: 29px;
+  }
+}
