@@ -1,5 +1,7 @@
 import { fileURLToPath } from "node:url";
 import mongoose from "mongoose";
+import {audit} from "./audit/record.js";
+import auditRoutes from "./audit/routes.js";
 import { activity } from "./alerts/activity.js";
 import alertRoutes from "./alerts/routes.js";
 import express from "express";
@@ -56,9 +58,12 @@ const defaults = {
   legacyHeaders: false,
 };
 // Browsing and notification refreshes must not consume the write allowance.
-const reads = rateLimit({ ...defaults, limit: 1000 });
-const writes = rateLimit({ ...defaults, limit: 200 });
+export const reads = rateLimit({ ...defaults, limit: 1000 });
+export const writes = rateLimit({ ...defaults, limit: 200 });
+// One activity ping per active tab every 15 seconds. Keep checkout and profile writes independent.
+const pingLimiter = rateLimit({ ...defaults, limit: 1000 });
 app.use("/api", (req, res, next) => {
+  if (req.method === "POST" && req.path === "/auth/activity") return pingLimiter(req,res,next);
   const limiter = ["GET", "HEAD"].includes(req.method) ? reads : writes;
   limiter(req, res, next);
 });
@@ -79,6 +84,8 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api", activity);
+app.use("/api", audit);
+app.use("/api/audit",auditRoutes);
 app.use("/api/alerts", alertRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/categories", categoryRoutes);

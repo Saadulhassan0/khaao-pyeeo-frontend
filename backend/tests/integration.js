@@ -73,7 +73,7 @@ try{
     if(["/auth/login","/auth/register","/customization-requests"].includes(path)&&expected<300)console.log(path,Math.round(performance.now()-start),"ms");
     checks++;return result;
   }
-  const admin=generateToken((await User.create({role:"admin",isEmailVerified:true,name:"QA",email:"admin@example.invalid",phone:"03012345000"}))._id);
+  const {token:admin}=await generateToken(await User.create({role:"admin",isEmailVerified:true,name:"QA",email:"admin@example.invalid",phone:"03012345000"}));
   await api("/health");await api("/orders/my",null,null,401);
   const identity={name:"QA Customer",email:"customer@example.invalid",phone:"03012345001",password:"Aa1!"+randomBytes(12).toString("hex")};
   let {token}=await api("/auth/register",null,identity,201);
@@ -182,6 +182,7 @@ try{
   assert.equal((await Subscription.findById(renewed._id)).status,"expired");
   await api("/complaints",token,{category:"general",subject:"Feedback",description:"Test complaint"},201);
   await api("/complaints/my",token);
+  await (await import("./audit.js")).auditChecks(api,admin,token,corp.token,identity,order,proof);
   await api("/auth/me",person.token,{phone:"invalid"},400,"PUT");
   await api("/auth/me",person.token,{name:"Updated profile",phone:"03012345003"},200,"PUT");
   assert.equal((await api("/auth/me",person.token)).user.name,"Updated profile");
@@ -201,12 +202,17 @@ try{
   await (await import("./updates.js")).updates(api,admin,token,corp.token);
   token=await (await import("./activity.js")).activityChecks(api,admin,token,mealSchedule,newPassword);
   await (await import("./otp.js")).otp(api,readCode,identity,sent);
+  await (await import("./sessions.js")).sessions(api);
   console.log("Passed HTTP checks:",checks);
   if(process.argv.includes("--powershell")){
     const {runScripts}=await import("./scripts.js");
     await runScripts(url,admin,api,identity);
   }
   if(process.argv.includes("--browser")){
+    // The API and browser suites share one loopback address, but simulate separate clients.
+    const {googleAuthLimiter}=await import("../src/middleware/rateLimiters.js");
+    const {reads,writes}=await import("../src/app.js");
+    for(const limiter of [reads,writes,googleAuthLimiter]) await limiter.resetKey("127.0.0.1");
     const {browse}=await import("../../qa/browser.mjs");
     await browse({readCode,url,admin,token,corporate:corp.token});
   }

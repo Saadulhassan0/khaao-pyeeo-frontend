@@ -63,14 +63,15 @@ export async function enroll(req, res, google) {
   }
   return begin(res, { mode: "new", profile, step: google?.authoritative ? "sms" : "email" }, 202);
 }
-export function session(res, user) {
+export async function session(res, user, end) {
   return res.json({
     success: true,
-    token: generateToken(user.id, user.sessionVersion),
+    ...(await generateToken(user,end)),
     user: publicUser(user),
   });
 }
 export async function access(res, user, provider) {
+  res.locals.auditAccount = user;
   const admin = user.role === "admin";
   if (!admin && user.isEmailVerified &&
       (!smsEnabled() || (user.isPhoneVerified && phoneNumber(user.phone))))
@@ -148,5 +149,5 @@ export async function finish(res, flow) {
       : flow.mode === "existing"
         ? "Account verification completed"
         : flow.provider + " sign-in verified";
-  return session(res, updated);
+  return session(res, updated, flow.profile.originalEnd);
 }

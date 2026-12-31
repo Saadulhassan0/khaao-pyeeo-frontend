@@ -1,3 +1,5 @@
+import {clearPrivateState} from "./tabSession";
+import {stopClock,syncClock} from "./sessionClock";
 import { apiRequest, TOKEN_KEY, USER_KEY } from "./apiClient";
 
 function normalizeUser(user) {
@@ -13,9 +15,10 @@ function normalizeUser(user) {
   };
 }
 
-export function saveSession(token, user) {
-  localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem(USER_KEY, JSON.stringify(normalizeUser(user)));
+export function saveSession(token, user, session) {
+  syncClock(session);
+  sessionStorage.setItem(TOKEN_KEY, token);
+  sessionStorage.setItem(USER_KEY, JSON.stringify(normalizeUser(user)));
   return normalizeUser(user);
 }
 
@@ -28,7 +31,7 @@ export async function loginUser(email, password) {
   if (result.pending) return result;
   return {
     success: true,
-    user: saveSession(result.token, result.user),
+    user: saveSession(result.token, result.user,result.session),
   };
 }
 
@@ -41,7 +44,7 @@ export async function registerUser(details) {
   if (result.pending) return result;
   return {
     success: true,
-    user: saveSession(result.token, result.user),
+    user: saveSession(result.token, result.user,result.session),
   };
 }
 
@@ -63,7 +66,7 @@ export async function googleLoginUser(credential) {
   if (result.pending) return result;
   return {
     success: true,
-    user: saveSession(result.token, result.user),
+    user: saveSession(result.token, result.user,result.session),
   };
 }
 
@@ -77,20 +80,22 @@ export async function completeGoogleProfile(details, profileToken) {
   if (result.pending) return result;
   return {
     success: true,
-    user: saveSession(result.token, result.user),
+    user: saveSession(result.token, result.user,result.session),
   };
 }
 
 export async function fetchCurrentUser() {
+  const token = sessionStorage.getItem(TOKEN_KEY);
   const result = await apiRequest("/auth/me");
+  if (!token || token !== sessionStorage.getItem(TOKEN_KEY)) throw new Error("Session changed.");
   const user = normalizeUser(result.user || result.data);
-  localStorage.setItem(USER_KEY, JSON.stringify(user));
+  sessionStorage.setItem(USER_KEY, JSON.stringify(user));
   return user;
 }
 
 export function getCurrentUser() {
   try {
-    const saved = localStorage.getItem(USER_KEY);
+    const saved = sessionStorage.getItem(USER_KEY);
     return saved ? JSON.parse(saved) : null;
   } catch {
     return null;
@@ -98,10 +103,8 @@ export function getCurrentUser() {
 }
 
 export function logoutUser() {
-  sessionStorage.removeItem("kp-check");
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(USER_KEY);
-  localStorage.removeItem("khaaoPyeeoCustomerCart");
+  stopClock();
+  clearPrivateState();
 }
 
 export async function forgotPassword(email) {

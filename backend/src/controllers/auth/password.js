@@ -58,7 +58,7 @@ export const changePassword = async (req, res) => {
 
     return res.json({
       success: true,
-      token: generateToken(user._id, version + 1),
+      ...(await generateToken({id:user.id,role:user.role,sessionVersion:version+1},req.loginSession.expiresAt)),
       message: "Password updated successfully.",
     });
   } catch (error) {
@@ -82,6 +82,7 @@ export const forgotPassword = async (req, res) => {
 
     const user = await User.findOne({ email: email.trim().toLowerCase() });
 
+    res.locals.auditAccount = user;
     if (user) {
       try {
         const title = "Password reset requested";

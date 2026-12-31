@@ -2,7 +2,7 @@ const CART_STORAGE_KEY = "khaaoPyeeoCustomerCart";
 
 export function getCartItems() {
   try {
-    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+    const savedCart = sessionStorage.getItem(CART_STORAGE_KEY);
     const parsedCart = savedCart ? JSON.parse(savedCart) : [];
 
     return Array.isArray(parsedCart) ? parsedCart : [];
@@ -21,7 +21,7 @@ export function addCartItem(item) {
     : [...currentItems, item];
 
   try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedItems));
+    sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedItems));
     return true;
   } catch (error) {
     console.error("Unable to save cart:", error);
@@ -33,7 +33,7 @@ export function removeCartItem(itemId) {
   const updatedItems = getCartItems().filter((item) => item.id !== itemId);
 
   try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedItems));
+    sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedItems));
     return true;
   } catch (error) {
     console.error("Unable to update cart:", error);
@@ -43,7 +43,7 @@ export function removeCartItem(itemId) {
 
 export function clearCart() {
   try {
-    localStorage.removeItem(CART_STORAGE_KEY);
+    sessionStorage.removeItem(CART_STORAGE_KEY);
     return true;
   } catch (error) {
     console.error("Unable to clear cart:", error);

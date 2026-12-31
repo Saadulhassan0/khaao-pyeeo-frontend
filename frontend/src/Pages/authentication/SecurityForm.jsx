@@ -3,6 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import Field from "./Field";
 import { validPassword, passwordRule, phoneNumber, openCheck, mobileError } from "./checks";
 import { apiRequest, TOKEN_KEY } from "../../services/apiClient";
+import ActivityHistory from "./ActivityHistory";
+import LogoutAll from "./LogoutAll";
+import {syncClock} from "../../services/sessionClock";
 import { resetPassword } from "../../services/authService";
 
 export default function SecurityForm({ token }) {
@@ -40,13 +43,15 @@ export default function SecurityForm({ token }) {
         openCheck(navigate, result);
         return;
       }
-      const session = localStorage.getItem(TOKEN_KEY);
+      const session = sessionStorage.getItem(TOKEN_KEY);
       const result = await apiRequest("/auth/change-password", {
         method: "PUT",
         body: JSON.stringify({ currentPassword: current, newPassword: password }),
       });
-      if (session === localStorage.getItem(TOKEN_KEY))
-        localStorage.setItem(TOKEN_KEY, result.token);
+      if (session === sessionStorage.getItem(TOKEN_KEY)) {
+        sessionStorage.setItem(TOKEN_KEY, result.token);
+        syncClock(result.session);
+      }
       old("");
       secret("");
       confirm("");
@@ -60,10 +65,12 @@ export default function SecurityForm({ token }) {
     }
   }
   return (
+    <>
     <form className="auth-form kp-security" noValidate onSubmit={submit}>
       {!token && (
         <>
           <h2>Account security</h2>
+          <LogoutAll/>
           <p className="kp-note">Only sign in with Google? <Link to="/forgot-password">Set a Khao Piyo password by email</Link> before using these controls.</p>
           <button
             type="button"
@@ -137,5 +144,7 @@ export default function SecurityForm({ token }) {
               : "Update password"}
       </button>
     </form>
+    {!token && <ActivityHistory />}
+    </>
   );
 }

@@ -20,7 +20,7 @@ export async function registration(pageFor,origin){
     assert.ok(await page.getByText("Resend code").isDisabled());
     await page.finishCode();
     await page.waitForURL(origin+target);
-    await page.evaluate(()=>localStorage.clear());
+    await page.evaluate(()=>sessionStorage.clear());
     await page.goto(origin+"/login");
     await page.locator("button.auth-submit").click();
     assert.equal(await page.locator(".kp-invalid").count(),2);
@@ -31,6 +31,10 @@ export async function registration(pageFor,origin){
     await page.fill("#loginPassword",registerPassword);
     await page.locator('button[type="submit"]').click();
     await page.waitForURL(origin+target);
+    await page.goto(origin+target+"/profile");
+    await page.getByRole("button",{name:"Log out from all devices"}).click();
+    await page.waitForURL(origin+"/login");
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("khaaoPyeeoToken")),null);
     await page.close();
   }
   const saved=await pageFor();

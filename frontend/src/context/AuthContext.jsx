@@ -11,14 +11,18 @@ import {
 } from "../services/authService";
 import { apiRequest, TOKEN_KEY } from "../services/apiClient";
 
+import {useNavigate} from "react-router-dom";
+import {useSession} from "./useSession";
 import { AuthContext } from "./useAuth";
 
 export function AuthProvider({ children }) {
+  const navigate=useNavigate();
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem(TOKEN_KEY)));
+  useSession(user);
+  const [loading, setLoading] = useState(() => Boolean(sessionStorage.getItem(TOKEN_KEY)));
 
   useEffect(() => {
-    if (!localStorage.getItem(TOKEN_KEY)) {
+    if (!sessionStorage.getItem(TOKEN_KEY)) {
       return;
     }
 
@@ -45,20 +49,13 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     function handleAuthExpired() {
       setUser(null);
+      navigate("/login",{replace:true});
     }
     window.addEventListener("khaaoPyeeoAuthExpired", handleAuthExpired);
     return () => {
       window.removeEventListener("khaaoPyeeoAuthExpired", handleAuthExpired);
     };
-  }, []);
-
-  useEffect(() => {
-    const sync = (e) => {
-      if (e.key === TOKEN_KEY || e.key === null) window.location.reload();
-    };
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, []);
+  }, [navigate]);
   const login = async (email, password) => {
     const result = await loginUser(email, password);
     if (result.user) setUser(result.user);
@@ -90,7 +87,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = () => {
-    if (user && localStorage.getItem(TOKEN_KEY))
+    if (user && sessionStorage.getItem(TOKEN_KEY))
       void apiRequest("/auth/logout", { method: "POST", keepalive: true }).catch(() => {});
     logoutUser();
     setUser(null);
@@ -107,7 +104,7 @@ export function AuthProvider({ children }) {
         finishGoogleProfile,
         refreshUser,
         acceptVerification(result) {
-          const account = saveSession(result.token, result.user);
+          const account = saveSession(result.token, result.user,result.session);
           setUser(account);
           return account;
         },

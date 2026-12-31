@@ -1,0 +1,86 @@
+.kp-audit {
+  margin: 18px 0;
+  border: 1px solid #e8d8c8;
+  border-radius: 16px;
+  background: #fffdfa;
+  color: #40291d;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.kp-audit, .kp-audit * { box-sizing: border-box; }
+.kp-audit button { cursor: pointer; font: inherit; }
+.kp-audit .audit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: #78381e;
+  font-weight: 700;
+  padding: 17px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.kp-audit .audit-toggle svg:last-child { margin-left: auto; }
+.kp-audit .audit-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.kp-audit .audit-panel { padding: 0 16px 16px; }
+.kp-audit p { margin: 4px 0; font-size: 14px; line-height: 1.5; }
+.kp-audit .audit-filters {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+}
+.kp-audit label { min-width: 0; font-size: 13px; font-weight: 600; }
+.kp-audit input, .kp-audit select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid #dec8b9;
+  background: white;
+  color: inherit;
+  font-size: 16px;
+  height: 44px;
+}
+.kp-audit .audit-filters button, .kp-audit .audit-more {
+  color: #753818;
+  padding: 11px;
+  border-radius: 10px;
+  background: #f7eade;
+  font-weight: 700;
+  border: 0;
+}
+.kp-audit .audit-filters button[type=submit] { background: #833f23; color: white; }
+.kp-audit ol { padding: 0; list-style: none; margin: 0; }
+.kp-audit li { padding: 15px 0; border-top: 1px solid #ecdfd5; }
+.kp-audit .audit-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.kp-audit .audit-line strong { margin-right: auto; font-size: 16px; }
+.kp-audit .audit-badge {
+  background: #faedce;
+  color: #775416;
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 20px;
+}
+.kp-audit [data-result=Success] { color: #225c3b; background: #e5f4ea; }
+.kp-audit [data-result=Failed] { color: #962422; background: #fce5e2; }
+.kp-audit small, .kp-audit time { display: block; line-height: 1.5; color: #715e53; }
+.kp-audit small { margin-top: 12px; }
+.kp-audit li button, .kp-audit a {
+  background: none;
+  border: 0;
+  color: #803c20;
+  padding: 0;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .kp-audit .audit-filters label { grid-column: span 2; }
+  .kp-audit .audit-panel { padding-inline: 12px; }
+}

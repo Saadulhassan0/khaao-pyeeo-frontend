@@ -101,7 +101,10 @@ export async function createCustomizationRequest(req, res, next) {
   } catch (error) {
     if (submitKey && error.code === 11000) {
       const saved = await Custom.findOne({ submitKey, customer: user._id });
-      if (saved) return res.json({ success: true, data: saved });
+      if (saved) {
+        res.locals.unchanged = true;
+        return res.json({ success: true, data: saved });
+      }
     }
     next(error);
   }

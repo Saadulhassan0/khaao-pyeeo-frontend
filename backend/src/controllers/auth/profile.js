@@ -1,8 +1,10 @@
+import { timing } from "../../utils/generateToken.js";
 import { publicUser } from "../auth/accountHelpers.js";
 
 export const getMe = async (req, res) => {
   return res.json({
     success: true,
+    session: timing(req.loginSession),
     user: publicUser(req.user),
   });
 };
@@ -47,7 +49,8 @@ export const updateMe = async (req, res) => {
     return res.json({
       success: true,
       message: "Profile updated.",
-      user: publicUser(req.user),
+      session: timing(req.loginSession),
+    user: publicUser(req.user),
     });
   } catch (error) {
     const duplicate = error.code === 11000;

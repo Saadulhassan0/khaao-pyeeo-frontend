@@ -9,7 +9,7 @@ export default function Bell({ open, toggle }) {
     [error, warn] = useState("");
   const seq = useRef(0);
   const refresh = useCallback(async (offset = 0) => {
-    if (!localStorage.getItem(TOKEN_KEY)) return;
+    if (!sessionStorage.getItem(TOKEN_KEY)) return;
     const n = ++seq.current;
     try {
       const data = await apiRequest("/alerts?offset=" + offset);
@@ -27,9 +27,9 @@ export default function Bell({ open, toggle }) {
     let timer, debounce;
     async function connect() {
       try {
-        if (!localStorage.getItem(TOKEN_KEY)) return;
+        if (!sessionStorage.getItem(TOKEN_KEY)) return;
         const res = await fetch(API_BASE_URL + "/alerts/events", {
-          headers: { Authorization: "Bearer " + localStorage.getItem(TOKEN_KEY) },
+          headers: { Authorization: "Bearer " + sessionStorage.getItem(TOKEN_KEY) },
           signal: control.signal,
         });
         if (!res.ok) throw Error();

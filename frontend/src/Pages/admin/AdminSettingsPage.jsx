@@ -6,6 +6,8 @@ import {
 } from "../../services/websiteSettingsService";
 import { settingsDefaults } from "./admin-settings/SettingsDefaults";
 import LandingEditor from "./LandingEditor";
+import ActivityHistory from "../authentication/ActivityHistory";
+import LogoutAll from "../authentication/LogoutAll";
 import AlertSettings from "./AlertSettings";
 import ContactSection from "./admin-settings/ContactSection";
 import HomepageSection from "./admin-settings/HomepageSection";
@@ -103,6 +105,8 @@ export default function AdminSettingsPage() {
         </div>
       </form>
 
+      <section className="settings-section"><h2>Account security</h2><LogoutAll/></section>
+      <ActivityHistory admin />
       <AlertSettings />
       <EmailSettingsSection />
     </div>

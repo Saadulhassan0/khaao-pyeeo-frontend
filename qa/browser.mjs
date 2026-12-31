@@ -57,7 +57,7 @@ export async function browse({ readCode,url, admin, token, corporate, demo=false
         }
       });
       if (session)
-        await page.addInitScript((value) => localStorage.setItem("khaaoPyeeoToken", value), session);
+        await page.addInitScript((value) => sessionStorage.setItem("khaaoPyeeoToken", value), session);
       await page.route("https://accounts.google.com/**", (r) =>
         r.fulfill({
           contentType: "text/javascript",
@@ -89,6 +89,7 @@ export async function browse({ readCode,url, admin, token, corporate, demo=false
       }
       return;
     }
+    await (await import("./sessions.mjs")).sessionScreens(pageFor,origin,token);
     await (await import("./plans.mjs")).planScreens(pageFor,origin,admin,token,corporate);
     await (await import("./password.mjs")).registration(pageFor, origin);
     await (await import("./signin.mjs")).checkGoogle(pageFor,origin);
@@ -151,7 +152,7 @@ export async function browse({ readCode,url, admin, token, corporate, demo=false
       await page.waitForURL(origin + target);
       await page.reload();
       await page.locator(".customer-dashboard").first().waitFor();
-      await page.evaluate(() => localStorage.clear());
+      await page.evaluate(() => sessionStorage.clear());
       await signIn();
       await page.waitForURL(origin + target);
       await page.close();
@@ -212,6 +213,8 @@ export async function browse({ readCode,url, admin, token, corporate, demo=false
         await page.waitForFunction(() => document.querySelector("#root").innerText.trim().length > 20);
         await page.waitForTimeout(130);
         assert.equal(new URL(page.url()).pathname, path==="/complete-profile"?"/login":path || "/");
+        if (["/admin/settings","/customer/profile","/corporate/profile"].includes(path))
+          await (await import("./audit.mjs")).checkHistory(page,path);
         for (const width of [360, 768, 1280]) {
           await page.setViewportSize({ width, height: 810 });
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

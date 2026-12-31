@@ -7,6 +7,7 @@ import { localPhone, validPassword, passwordRule } from "../services/phone.js";
 import { smsEnabled } from "./transport.js";
 import { Flow } from "./models.js";
 import { checkPhone, finish } from "./accounts.js";
+import Session from "../models/Session.js";
 import { begin, describe, issue, consume, pending, key, fail } from "./codes.js";
 
 const router = express.Router();
@@ -33,7 +34,7 @@ router.post("/change", protect, customerOnly, async (req, res) => {
     account: user.id,
     version: user.sessionVersion,
     step: smsEnabled() ? "sms" : "email",
-    profile: { email: user.email, phone: req.body.phone },
+    profile: { email: user.email, phone: req.body.phone, originalSession: req.loginSession._id, originalEnd: +req.loginSession.expiresAt },
   });
 });
 router.post("/details", async (req, res) => {
@@ -59,13 +60,24 @@ router.post("/details", async (req, res) => {
   if (!flow) fail(409, "Please sign in again.");
   return res.json(await issue(flow, req.body.ticket));
 });
+async function checkOrigin(flow) {
+  if (flow.mode !== "change") return;
+  const now = new Date();
+  const active = await Session.exists({
+    _id: flow.profile.originalSession, account: flow.account, version: flow.version,
+    idleUntil: { $gt: now }, expiresAt: { $gt: now },
+  });
+  if (!active) fail(401, "Sign in again.");
+}
 router.post("/resend", async (req, res) => {
   const f = await pending(req);
+  await checkOrigin(f);
   if (!["sms", "email"].includes(f.step)) fail(400, "Provide your mobile number first.");
   return res.json(await issue(f, req.body.ticket));
 });
 router.post("/confirm", async (req, res) => {
   const f = await pending(req);
+  await checkOrigin(f);
   if (!["sms", "email"].includes(f.step)) fail(400, "Check your verification step.");
   let next = null;
   if (f.step === "email") {

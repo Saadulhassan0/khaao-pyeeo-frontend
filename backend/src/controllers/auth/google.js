@@ -20,6 +20,7 @@ export const googleLogin = async (req, res) => {
       (await User.findOne({ email: profile.email }).select("+password"));
 
     if (user) {
+      res.locals.auditAccount = user;
       if (!user.isActive) {
         return res.status(403).json({
           success: false,

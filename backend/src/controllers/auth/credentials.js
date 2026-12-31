@@ -20,6 +20,7 @@ export async function login(req, res) {
     ? { phone: identifier, isPhoneVerified: true }
     : { email: identifier };
   const user = await User.findOne(query).select("+password");
+  res.locals.auditAccount = user;
   if (!user?.isActive || !user.password || !(await bcrypt.compare(password, user.password)))
     return res.status(401).json({ message: "Invalid email, mobile number or password." });
   return access(res, user, "Password");

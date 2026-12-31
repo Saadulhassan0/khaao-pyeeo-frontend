@@ -1,5 +1,5 @@
 import { smsEnabled } from "../verification/transport.js";
-import ClosedSession from "../models/ClosedSession.js";
+import Session from "../models/Session.js";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
@@ -8,7 +8,7 @@ export const protect = async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader?.startsWith("Bearer ")) {
-      return res.status(401).json({
+      return res.status(401).json({expired:true,
         success: false,
         message: "Authentication required.",
       });
@@ -17,7 +17,7 @@ export const protect = async (req, res, next) => {
     const token = authHeader.split(" ")[1];
 
     if (!token) {
-      return res.status(401).json({
+      return res.status(401).json({expired:true,
         success: false,
         message: "Authentication token is missing.",
       });
@@ -26,34 +26,30 @@ export const protect = async (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     if (!decoded.assured || decoded.purpose !== "app-session" || !decoded.id) {
-      return res.status(401).json({
+      return res.status(401).json({expired:true,
         success: false,
         message: "Invalid application session token.",
       });
     }
 
-    const sid = decoded.jti || decoded.id + ":" + decoded.iat;
-    const [user, closed] = await Promise.all([
+    if (!decoded.jti) return res.status(401).json({expired:true,message:"Sign in again."});
+    const [user, session] = await Promise.all([
       User.findById(decoded.id),
-      ClosedSession.exists({ _id: sid }),
+      Session.findOne({_id:decoded.jti, account:decoded.id, version:decoded.version}).lean(),
     ]);
-    req.sessionKey = sid;
-    req.sessionExpiry = new Date(decoded.exp * 1000);
-
-    if (closed || !user || !user.isActive || (decoded.version ?? 0) !== user.sessionVersion) {
-      return res.status(401).json({
-        success: false,
-        message: "User not found or account disabled.",
-      });
-    }
-
+    const now = Date.now();
+    if (!session || !user?.isActive || session.role !== user.role ||
+        decoded.version !== user.sessionVersion || session.idleUntil <= now || session.expiresAt <= now)
+      return res.status(401).json({expired:true,message:"Session expired. Sign in again."});
+    req.loginSession = session;
+    res.set("Cache-Control","no-store");
     if (!user.isEmailVerified || (smsEnabled() && user.role !== "admin" && !user.isPhoneVerified))
-      return res.status(401).json({ message: "Complete verification. Sign in again." });
+      return res.status(401).json({expired:true, message: "Complete verification. Sign in again." });
     req.user = user;
 
     return next();
   } catch (error) {
-    return res.status(401).json({
+    return res.status(401).json({expired:true,
       success: false,
       message: "Invalid or expired token.",
     });

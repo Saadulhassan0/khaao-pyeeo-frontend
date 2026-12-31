@@ -33,7 +33,7 @@ router.get("/events", (req, res) => {
   signals.on(key, push);
   push();
   const heartbeat = setInterval(() => res.write(": ping\n\n"), 25000);
-  const finish = setTimeout(() => res.end(), 300000);
+  const finish = setTimeout(() => res.end(), Math.min(300000, req.loginSession.idleUntil - Date.now()));
   res.on("close", () => {
     clearInterval(heartbeat);
     clearTimeout(finish);

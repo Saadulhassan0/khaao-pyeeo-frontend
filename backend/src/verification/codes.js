@@ -13,6 +13,7 @@ export async function pending(req) {
   if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token)) fail(400, timeout);
   const flow = await Flow.findOne({ _id: digest(token), until: { $gt: new Date() } });
   if (!flow || (["sms", "details"].includes(flow.step) && !smsEnabled())) fail(410, timeout);
+  req.auditAccountId = flow.account;
   return flow;
 }
 const target = (f) => (f.step === "sms" ? f.profile.phone : f.profile.email);
