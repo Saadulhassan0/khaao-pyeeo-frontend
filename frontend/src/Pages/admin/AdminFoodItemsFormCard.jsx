@@ -58,7 +58,7 @@ export default function AdminFoodItemsFormCard({
           </label>
 
           <label>
-            Price <span>*</span>
+            Price (leave blank for plan only)
             <input
               type="number"
               min="0"
@@ -88,7 +88,7 @@ export default function AdminFoodItemsFormCard({
         {imagePreview && (
           <div className="food-image-preview">
             <img src={imagePreview} alt="Food item preview" />
-            <span>{image}</span>
+            <span>{image?.startsWith("data:") ? "Saved picture" : image}</span>
           </div>
         )}
 

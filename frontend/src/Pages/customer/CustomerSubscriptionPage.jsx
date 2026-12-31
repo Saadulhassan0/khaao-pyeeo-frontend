@@ -114,8 +114,7 @@ export default function CustomerSubscriptionPage() {
           <section className="customer-subscription-card">
             <h2>No subscriptions found</h2>
             <p className="customer-subscription-note">
-              Your submitted subscriptions will appear here after our team accepts your subscription
-              request.
+              Purchased plans appear here after payment verification.
             </p>
           </section>
         )}

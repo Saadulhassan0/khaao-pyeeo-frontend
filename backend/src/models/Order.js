@@ -33,6 +33,7 @@ const orderItemSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    discountPercentage: Number,
     lineTotal: {
       type: Number,
       required: true,
@@ -49,6 +50,8 @@ const orderItemSchema = new mongoose.Schema(
           type: String,
           enum: weekdays,
         },
+        week: Number,
+        description: String,
         meal: String,
       },
     ],

@@ -101,6 +101,10 @@ try{
   assert.equal((await api("/auth/me",corp.token)).user.corporateProfile.headcount,4);
   await api(finish,profileToken,corporate,409);
   await api(finish,(await google("other")).profileToken,{...corporate,phone:"03012345222"},409);
+  if(process.argv.some(a=>["--preview","--preview-check"].includes(a))) {
+    const {demo}=await import("./preview.js");
+    await demo({url,admin,token,corporate:corp.token});
+  } else {
   const person=await api(finish,(await google("person")).profileToken,{password:identity.password,name:"A Customer",accountType:"individual",phone:"03012345003"},201);
   assert.equal((await google("person")).user.name,"A Customer");
   assert.equal(await User.countDocuments({googleId:"person"}),1);
@@ -109,7 +113,7 @@ try{
   const food=await Food.create({category:category.id,name:"Rice",price:150});
   const mealSchedule=["Monday","Tuesday","Wednesday","Thursday","Friday"].map(day=>({day,meal:food.id}));
   const menu=await Menu.create({name:"Weekly",mealSchedule});
-  const plan=await Plan.create({id:"basic",name:"Basic",weeklyPrice:900,monthlyPrice:3600});
+  const plan=await Plan.create({id:"basic",name:"Basic",weeklyPrice:900,monthlyPrice:3600,schedule:mealSchedule.map(m=>({...m,week:1}))});
   const orderData={items:[{itemType:"plan",planId:"basic",name:"Basic",duration:"monthly",unitPrice:1}],deliveryAddress:"Test street",contact:{name:"Guest",phone:"03012345011"}};
   const order=(await api("/orders",token,orderData,201)).data;
   assert.equal(order.totalAmount,3600);assert.equal(order.items[0].itemId,plan._id.toString());
@@ -121,11 +125,9 @@ try{
   const req=(await api(requests+"/my",token)).data[0];
   const accept=(id,menuId,status=200)=>api(requests+"/"+id,admin,{status:"accepted",menuId},status,"PATCH");
   await accept(req._id,undefined,409);
-  await accept(req._id,menu.id);
-  await accept(req._id,menu.id);
-  assert.equal(await Subscription.countDocuments({order:order._id}),1);
-  const sub=(await api("/subscriptions/my",token)).data[0];
-  assert.equal(new Date(sub.endDate)-new Date(sub.startDate),28*86400000);
+  await accept(req._id,menu.id,409);
+  assert.equal(req.mealSchedule.length,20);
+  assert.equal(await Subscription.countDocuments({order:order._id}),0);
   const payment={orderId:order._id,bookingReference:order.reference,amount:3600,transactionReference:"TEST",paymentProof:{name:"test.png",type:"image/png",dataUrl:"data:image/png;base64,"+Buffer.alloc(800000).toString("base64")}};
   await api("/payments",corp.token,payment,400);
   await api("/payments",token,{...payment,amount:12},400);
@@ -139,6 +141,11 @@ try{
   await review(proof,"Rejected");
   await review((await api("/payments",token,payment,201)).payment,"Verified");
   assert.equal((await api("/orders/my",token)).data[0].paymentStatus,"paid");
+  assert.equal(await Subscription.countDocuments({order:order._id}),1);
+  const sub=(await api("/subscriptions/my",token)).data[0];
+  assert.equal(new Date(sub.endDate)-new Date(sub.startDate),28*86400000);
+  assert.equal(sub.mealSchedule[19].week,4);
+  assert.equal(sub.paymentStatus,"Verified");
   assert.equal((await generate(-7)).data.created,0);
   assert.equal((await generate(28)).data.created,0);
   await generate(5,400);
@@ -190,6 +197,7 @@ try{
   await User.updateOne({_id:person.user.id},{isActive:false});
   await api("/auth/google",null,{credential:"person"},403);
   await api("/auth/me",person.token,null,401);
+  await (await import("./plans.js")).plans({api,admin,token,corporate:corp.token,food,mealSchedule,payment,orderData,day});
   await (await import("./updates.js")).updates(api,admin,token,corp.token);
   token=await (await import("./activity.js")).activityChecks(api,admin,token,mealSchedule,newPassword);
   await (await import("./otp.js")).otp(api,readCode,identity,sent);
@@ -204,6 +212,7 @@ try{
   }
   assert.ok(sent.length && sent.every(s=>s.channel==="email"),"Unexpected SMS delivery");
   console.log("Email-only verification passed. Zero SMS attempts.");
+  }
 }finally{
   OAuth2Client.prototype.verifyIdToken=verify;
   Object.assign(OAuth2Client.prototype,{getTokenInfo,request});

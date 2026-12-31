@@ -49,7 +49,6 @@ export const updateOrder = async (req, res) => {
   try {
     const allowedStatuses = ["pending", "confirmed", "preparing", "completed", "cancelled"];
 
-    const allowedPayments = ["unpaid", "pending", "paid", "rejected", "refunded"];
 
     const { status, paymentStatus } = req.body;
 
@@ -60,10 +59,10 @@ export const updateOrder = async (req, res) => {
       });
     }
 
-    if (paymentStatus !== undefined && !allowedPayments.includes(paymentStatus)) {
+    if (paymentStatus !== undefined && paymentStatus !== "refunded") {
       return res.status(400).json({
         success: false,
-        message: "Invalid payment status.",
+        message: "Review payment proof in Payments.",
       });
     }
 

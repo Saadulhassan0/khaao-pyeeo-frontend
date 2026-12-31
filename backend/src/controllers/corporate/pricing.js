@@ -3,7 +3,7 @@ function escapeRegex(value) {
 }
 
 import Plan from "../../models/Plan.js";
-import DiscountTier from "../../models/DiscountTier.js";
+import { groupPrice } from "../../services/planSchedule.js";
 
 export const calculateCorporatePrice = async (req, res) => {
   try {
@@ -66,16 +66,9 @@ export const calculateCorporatePrice = async (req, res) => {
       });
     }
 
-    const tier = await DiscountTier.findOne({
-      active: true,
-      minHeadcount: { $lte: count },
-      $or: [{ maxHeadcount: null }, { maxHeadcount: { $gte: count } }],
-    }).sort({ minHeadcount: -1 });
-
+    const {discountPercentage, tierName, lineTotal:finalPrice} = await groupPrice(perPersonPrice,count,true);
     const basePrice = perPersonPrice * count;
-    const discountPercentage = tier ? tier.discount : 0;
-    const discountAmount = (basePrice * discountPercentage) / 100;
-    const finalPrice = basePrice - discountAmount;
+    const discountAmount = Number((basePrice - finalPrice).toFixed(2));
 
     return res.json({
       success: true,
@@ -86,7 +79,7 @@ export const calculateCorporatePrice = async (req, res) => {
         headcount: count,
         perPersonPrice,
         basePrice,
-        discountTier: tier?.name || null,
+        discountTier: tierName,
         discountPercentage,
         discountAmount,
         finalPrice,

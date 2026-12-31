@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 export async function checkout(pageFor,origin,token,admin) {
   const page=await pageFor(token);
   await page.goto(origin+"/plans/basic");
+  await page.getByRole("button",{name:/Monthly/}).click();
+  await page.getByText("20 meals over 4 weeks").waitFor();
+  assert.equal(await page.locator(".mealplan-dish").count(),5);
+  await page.getByRole("button",{name:/Weekly/}).click();
   await page.locator(".plan-add-button").first().click();
   await page.locator(".cart-checkout-button").click();
   for(const [key,value] of Object.entries({name:"Delivery Contact",phone:"03012345677",email:"delivery@example.invalid",address:"Main road"}))
@@ -23,12 +27,13 @@ export async function checkout(pageFor,origin,token,admin) {
   await staff.locator(".payment-verify-btn:enabled").first().click();
   assert.ok((await verify).ok());
   await staff.goto(origin+"/admin/subscriptions");
-  await staff.locator(".request-panel select").first().selectOption({index:1});
-  const approved=staff.waitForResponse(r=>r.request().method()==="PATCH"&&r.url().includes("/subscription-requests/"));
-  await staff.getByRole("button",{name:"Accept",exact:true}).first().click();
-  assert.ok((await approved).ok());
+  await staff.locator(".request-panel article").filter({hasText:"Basic · weekly · accepted"}).first().waitFor();
   await page.goto(origin+"/customer/subscription");
   await page.getByText(/PKR 900 · paid/).first().waitFor();
+  await page.goto(origin+"/customer/schedule");
+  await page.getByText("Basic · active",{exact:true}).first().waitFor();
+  await page.goto(origin+"/customer");
+  await page.getByText(/Today’s meal/).waitFor();
   await page.close();await staff.close();
   console.log("Browser checkout, proof, admin verification, activation and customer history passed");
 }

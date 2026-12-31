@@ -13,7 +13,7 @@ const foodItemSchema = new mongoose.Schema(
     },
     price: {
       type: Number,
-      required: true,
+      default: null, // No standalone sale price for plan-only dishes.
       min: 0,
     },
     image: {

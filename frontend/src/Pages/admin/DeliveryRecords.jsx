@@ -84,7 +84,7 @@ export default function DeliveryRecords({
                   typeof item.customer === "object" && item.customer ? item.customer.email : "";
                 const mealName =
                   typeof item.foodItem === "object" && item.foodItem
-                    ? item.foodItem.name
+                    ? item.mealDescription || item.foodItem.name
                     : item.mealDescription || item.foodItem || "—";
 
                 const isEditing = editingId === item._id;

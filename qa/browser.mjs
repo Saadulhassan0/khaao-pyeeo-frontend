@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { build, preview } from "../frontend/node_modules/vite/dist/node/index.js";
 const { chromium } = createRequire(import.meta.url)("playwright-core");
 
-export async function browse({ readCode,url, admin, token, corporate }) {
+export async function browse({ readCode,url, admin, token, corporate, demo=false }) {
   const root = fileURLToPath(new URL("../frontend/", import.meta.url));
   const config = {
     root,
@@ -24,7 +24,7 @@ export async function browse({ readCode,url, admin, token, corporate }) {
     const cache = process.env.KP_CHROME_CACHE;
     const launch = () => chromium.launch({
       channel: "chrome",
-      headless: true,
+      headless: !process.argv.includes("--preview"),
       args: cache ? [
         "--disk-cache-dir=" + cache, "--disk-cache-size=16777216",
         "--disable-gpu", "--renderer-process-limit=1", "--disable-preconnect", "--js-flags=--max-old-space-size=96", "--disable-background-networking",
@@ -71,6 +71,25 @@ export async function browse({ readCode,url, admin, token, corporate }) {
  };
  return page;
     }
+    if(demo){
+      for(const [session,path,selector] of [
+        [admin,"/admin/plans",".admin-plan-card"],
+        [corporate,"/corporate/buy-plans",".mealplan-card"],
+        [token,"/customer/buy-plans",".mealplan-card"],
+      ]) {
+        const page=await pageFor(session);
+        await page.goto(origin+path);
+        await page.locator(selector).nth(2).waitFor();
+        assert.equal(await page.locator(selector).count(),3);
+      }
+      console.log("Three isolated previews ready. Use sample data only. Close all preview windows to finish.");
+      if(process.argv.includes("--preview")){
+        while(browser.isConnected() && browser.contexts().some(ctx=>ctx.pages().length))
+          await new Promise(resolve=>setTimeout(resolve,750));
+      }
+      return;
+    }
+    await (await import("./plans.mjs")).planScreens(pageFor,origin,admin,token,corporate);
     await (await import("./password.mjs")).registration(pageFor, origin);
     await (await import("./signin.mjs")).checkGoogle(pageFor,origin);
     await (await import("./mobile.mjs")).mobile(pageFor, origin, admin, token, corporate);
@@ -212,5 +231,3 @@ export async function browse({ readCode,url, admin, token, corporate }) {
     server.httpServer.close();
   }
 }
-
-

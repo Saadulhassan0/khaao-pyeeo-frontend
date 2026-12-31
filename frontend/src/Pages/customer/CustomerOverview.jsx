@@ -1,3 +1,4 @@
+import Today from "./Today";
 import { Link } from "react-router-dom";
 import { ShieldCheck, ArrowRight, RefreshCw, MailWarning } from "lucide-react";
 
@@ -14,7 +15,7 @@ export default function CustomerOverview({
   activeSubscription,
   planLabel,
   dashboardStats,
-  planImage,
+  subscriptions, deliveries, planImage,
 }) {
   return (
     <section className="customer-dashboard-content">
@@ -64,6 +65,7 @@ export default function CustomerOverview({
         </p>
       )}
 
+      <Today subscriptions={subscriptions} deliveries={deliveries}/>
       <section className="customer-stats">
         {dashboardStats.map((stat) => {
           const Icon = stat.icon;

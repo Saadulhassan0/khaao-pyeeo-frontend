@@ -5,7 +5,7 @@ export const getMySubscriptions = async (req, res) => {
   try {
     const subscriptions = await Subscription.find({
       customer: req.user._id,
-    }).populate("selectedMeals mealSchedule.meal", "name price description");
+    }).populate("selectedMeals mealSchedule.meal", "name price description image");
 
     res.json({ success: true, data: subscriptions });
   } catch (error) {
@@ -17,7 +17,7 @@ export const getAllSubscriptions = async (req, res) => {
   try {
     const subscriptions = await Subscription.find()
       .populate("customer", "name email phone")
-      .populate("selectedMeals mealSchedule.meal", "name price description");
+      .populate("selectedMeals mealSchedule.meal", "name price description image");
 
     res.json({ success: true, data: subscriptions });
   } catch (error) {

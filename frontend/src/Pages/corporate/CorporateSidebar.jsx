@@ -15,11 +15,6 @@ const navigationItems = [
   { label: "Dashboard", icon: Building2, path: "/corporate", end: true },
   { label: "Company Profile", icon: UserCircle, path: "/corporate/profile" },
   {
-    label: "Corporate Subscription",
-    icon: ClipboardList,
-    path: "/corporate/subscription",
-  },
-  {
     label: "My Subscriptions",
     icon: ClipboardList,
     path: "/corporate/subscriptions",

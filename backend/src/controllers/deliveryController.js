@@ -155,7 +155,9 @@ export const generateDeliveries = async (req, res) => {
         continue;
       }
 
-      const dayMeal = (subscription.mealSchedule || []).find((entry) => entry.day === dayName);
+      const week = Math.floor((dayStart - subscription.startDate) / 604800000) % 4 + 1;
+      const dayMeal = (subscription.mealSchedule || []).find(entry =>
+        entry.day === dayName && (!entry.week || entry.week === week));
 
       if (!dayMeal || (!dayMeal.description && !mongoose.isValidObjectId(dayMeal.meal))) {
         skipped++;

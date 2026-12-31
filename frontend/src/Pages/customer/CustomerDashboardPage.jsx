@@ -183,6 +183,7 @@ export default function CustomerDashboardPage() {
         activeSubscription={activeSubscription}
         planLabel={planLabel}
         dashboardStats={dashboardStats}
+        subscriptions={subscriptions} deliveries={deliveries}
         planImage={planImage}
       />
     </main>

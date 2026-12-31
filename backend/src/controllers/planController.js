@@ -1,13 +1,20 @@
+import { catalogue, validatePlan } from "../services/planSchedule.js";
 import Plan from "../models/Plan.js";
 
 export const getPublicPlans = async (req, res) => {
   try {
-    const plans = await Plan.find({ active: true }).sort({ name: 1 });
+    if (req.query.summary === "1") {
+      const plans = await Plan.find({active:true}).sort({weeklyPrice:1}).lean();
+      const data = await catalogue(plans,false,true);
+      return res.json({plans:data.plans.map(({id,name,description,cover})=>({id,name,description,cover}))});
+    }
+    const plans = await Plan.find({ active: true }).sort({ name: 1 }).lean();
+    const data = await catalogue(plans, false);
 
     res.status(200).json({
       success: true,
-      count: plans.length,
-      plans,
+      count: data.plans.length,
+      ...data,
     });
   } catch (error) {
     res.status(500).json({
@@ -20,12 +27,13 @@ export const getPublicPlans = async (req, res) => {
 
 export const getAllPlans = async (req, res) => {
   try {
-    const plans = await Plan.find().sort({ name: 1 });
+    const plans = await Plan.find().sort({ name: 1 }).lean();
+    const data = await catalogue(plans, true);
 
     res.status(200).json({
       success: true,
-      count: plans.length,
-      plans,
+      count: data.plans.length,
+      ...data,
     });
   } catch (error) {
     res.status(500).json({
@@ -57,6 +65,8 @@ export const createPlan = async (req, res) => {
     }
 
     const normalizedId = String(id).trim().toLowerCase();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(normalizedId))
+      return res.status(400).json({message:"Use letters, numbers and hyphens in the plan ID."});
 
     const existingPlan = await Plan.findOne({
       $or: [{ id: normalizedId }, { name: String(name).trim() }],
@@ -69,7 +79,8 @@ export const createPlan = async (req, res) => {
       });
     }
 
-    const plan = await Plan.create({
+    const plan = new Plan({
+      schedule: req.body.schedule, cover: req.body.cover,
       id: normalizedId,
       name: String(name).trim(),
       description,
@@ -80,12 +91,15 @@ export const createPlan = async (req, res) => {
       active,
     });
 
+    await validatePlan(plan);
+    await plan.save();
     res.status(201).json({
       success: true,
       message: "Plan created successfully.",
       plan,
     });
   } catch (error) {
+    if (error.status === 409 || error.name === "ValidationError") return res.status(409).json({message:error.message});
     res.status(500).json({
       success: false,
       message: "Failed to create plan.",
@@ -99,7 +113,7 @@ export const updatePlan = async (req, res) => {
     const { id } = req.params;
 
     const allowedFields = [
-      "name",
+      "schedule", "cover", "name",
       "description",
       "features",
       "meals",
@@ -123,6 +137,9 @@ export const updatePlan = async (req, res) => {
       });
     }
 
+    const current = await Plan.findOne({id}).lean();
+    if (!current) return res.status(404).json({message:"Plan not found."});
+    await validatePlan({...current, ...updates});
     const plan = await Plan.findOneAndUpdate(
       { id },
       { $set: updates },
@@ -142,6 +159,7 @@ export const updatePlan = async (req, res) => {
       plan,
     });
   } catch (error) {
+    if (error.status === 409 || error.name === "ValidationError") return res.status(409).json({message:error.message});
     res.status(500).json({
       success: false,
       message: "Failed to update plan.",

@@ -1,5 +1,5 @@
 param(
-  [ValidateSet("browser","test","minute","replica","powershell","lines","all")]
+  [ValidateSet("browser","test","minute","replica","powershell","lines","all","preview","preview-check")]
   [string]$Suite = "browser",
   [string]$Project = "E:\WEB\Khao Piyo Pro"
 )

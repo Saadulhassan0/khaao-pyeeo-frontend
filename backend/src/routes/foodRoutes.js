@@ -11,6 +11,7 @@ import { protect, adminOnly } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 router.get("/", getFoodItems);
+router.get("/admin", protect, adminOnly, getFoodItems);
 router.get("/:id", getFoodItem);
 
 router.post("/", protect, adminOnly, createFoodItem);

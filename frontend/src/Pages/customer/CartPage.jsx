@@ -1,3 +1,5 @@
+import {PlanMenu} from "../public/PlanMenu";
+import {useAuth} from "../../context/useAuth";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Trash2, Utensils } from "lucide-react";
@@ -7,6 +9,7 @@ import "../../styles/components/cart.css";
 export default function CartPage() {
   const [cartItems, setCartItems] = useState(() => getCartItems());
   const navigate = useNavigate();
+  const corporate = useAuth().user?.accountType==="corporate";
 
   function handleRemoveItem(itemId) {
     const saved = removeCartItem(itemId);
@@ -39,7 +42,7 @@ export default function CartPage() {
   return (
     <main className="cart-page">
       <header className="cart-header">
-        <Link to="/customer" className="cart-back-link">
+        <Link to={corporate?"/corporate":"/customer"} className="cart-back-link">
           <ArrowLeft size={19} />
           <span>Back</span>
         </Link>
@@ -67,7 +70,10 @@ export default function CartPage() {
                   <div className="cart-item-information">
                     <h2>{item.planName}</h2>
                     <p>{item.menuType}</p>
-                    <p>{item.meals}</p>
+                    <p>{item.meals} · {item.quantity || 1} person(s)</p>
+                    {item.schedule && <details><summary>View menu</summary>
+                      <PlanMenu rows={item.schedule} monthly={item.duration==="monthly"}/>
+                    </details>}
                     <strong>Amount: {item.price}</strong>
                   </div>
 

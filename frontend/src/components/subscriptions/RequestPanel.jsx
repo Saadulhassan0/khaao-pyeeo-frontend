@@ -1,3 +1,4 @@
+import {PlanMenu} from "../../Pages/public/PlanMenu";
 import { useInitialLoad } from "../../hooks/useInitialLoad";
 import { useState, useCallback } from "react";
 import { Link } from "react-router-dom";
@@ -29,6 +30,8 @@ function Decision({ request, menus, refresh }) {
     }
   }
   if (!["pending", "quoted"].includes(request.status)) return null;
+  if (request.order && request.mealSchedule?.[0]?.week)
+    return <p>Menu reserved · Activates when payment is verified.</p>;
   return (
     <div className="request-actions">
       {request.subscriptionType === "predefined" ? (
@@ -111,11 +114,10 @@ export default function RequestPanel({ admin = false, onChange }) {
           </p>
           {r.customerNotes && <p>{r.customerNotes}</p>}
           {r.menu?.name && <p>{r.menu.name}</p>}
-          {r.mealSchedule?.map((m) => (
-            <span key={m.day}>
-              {m.day} — {m.description || m.meal?.name}{" "}
-            </span>
-          ))}
+          {r.mealSchedule?.length>0 && <details>
+            <summary>View meal schedule</summary>
+            <PlanMenu rows={r.mealSchedule} monthly={r.duration==="monthly"}/>
+          </details>}
           {admin && (
             <Decision
               request={r}

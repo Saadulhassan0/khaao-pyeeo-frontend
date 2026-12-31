@@ -45,6 +45,7 @@ const subscriptionSchema = new mongoose.Schema(
     ],
     mealSchedule: [
       {
+        week: Number,
         day: String,
         description: { type: String, trim: true, maxlength: 300 },
         meal: {

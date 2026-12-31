@@ -21,17 +21,21 @@ export async function activate(request, menuId) {
     fail("Order is no longer available.");
   if (!order && (await Subscription.exists({ customer, status: "active" })))
     fail("An active subscription already exists.");
+  if (order && order.paymentStatus !== "paid") fail("Verify this order's payment first.");
+  const purchased = order && request.subscriptionType === "predefined" &&
+    request.mealSchedule?.[0]?.week === 1;
   let schedule = request.mealSchedule;
   let price = request.quotedPrice;
   if (request.subscriptionType === "predefined") {
-    schedule = await loadMenuSchedule(menuId || request.menu);
+    if (!purchased) schedule = await loadMenuSchedule(menuId || request.menu);
     if (!schedule) fail("Select an active menu before approval.");
-    request.menu = menuId || request.menu;
+    if (!purchased) request.menu = menuId || request.menu;
     price = order ? request.estimatedPrice : await computePredefinedPrice(request);
   }
   if (!Number.isFinite(price) || price < 0)
     fail("Configure the plan price or enter a custom quote.");
   const meals = schedule.map((entry) => ({
+    week: entry.week,
     day: entry.day,
     meal: entry.meal ? String(entry.meal) : undefined,
     description: entry.description,
@@ -42,10 +46,13 @@ export async function activate(request, menuId) {
     ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].every((day) =>
       meals.some((m) => m.day === day && m.description?.trim()),
     );
-  if (!manual && !validMealSchedule(meals)) fail("Provide one meal for each weekday.");
+  const weeks = purchased && request.duration === "monthly" ? 4 : 1;
+  const valid = meals.length === weeks * 5 && Array.from({length:weeks}, (_,i) =>
+    validMealSchedule(meals.filter(row => (row.week || 1) === i+1))).every(Boolean);
+  if (!manual && !valid) fail("Provide one meal for each weekday.");
   const ids = [...new Set(meals.map((m) => m.meal).filter(Boolean))];
   if (
-    ids.length &&
+    !purchased && ids.length &&
     (await Food.countDocuments({ _id: { $in: ids }, isAvailable: true })) !== ids.length
   )
     fail("Replace unavailable meals.");

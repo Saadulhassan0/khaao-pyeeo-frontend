@@ -27,6 +27,13 @@ const planSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    cover: { type: String, default: "", maxlength: 1450000 },
+    schedule: [{
+      _id: false,
+      week: { type: Number, required: true, min: 1, max: 4 },
+      day: { type: String, required: true },
+      meal: { type: mongoose.Schema.Types.ObjectId, ref: "FoodItem", required: true },
+    }],
     weeklyPrice: {
       type: Number,
       min: 0,

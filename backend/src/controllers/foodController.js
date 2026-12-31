@@ -1,12 +1,13 @@
 import mongoose from "mongoose";
 import FoodItem from "../models/FoodItem.js";
+import Plan from "../models/Plan.js";
 import Menu from "../models/Menu.js";
 import Subscription from "../models/Subscription.js";
 import SubscriptionRequest from "../models/SubscriptionRequest.js";
 
 export const getFoodItems = async (req, res) => {
   try {
-    const filter = { isAvailable: true };
+    const filter = req.user?.role === "admin" ? {} : { isAvailable: true };
 
     if (req.query.category) filter.category = req.query.category;
     if (req.query.search) {
@@ -85,7 +86,8 @@ export const deleteFoodItem = async (req, res) => {
       return res.status(404).json({ success: false, message: "Food item not found" });
     }
 
-    const [menuCount, subscriptionCount, requestCount] = await Promise.all([
+    const [planCount, menuCount, subscriptionCount, requestCount] = await Promise.all([
+      Plan.countDocuments({"schedule.meal":item._id}),
       Menu.countDocuments({
         $or: [{ items: item._id }, { "mealSchedule.meal": item._id }],
       }),
@@ -97,8 +99,9 @@ export const deleteFoodItem = async (req, res) => {
       }),
     ]);
 
-    if (menuCount > 0 || subscriptionCount > 0 || requestCount > 0) {
+    if (planCount > 0 || menuCount > 0 || subscriptionCount > 0 || requestCount > 0) {
       const parts = [];
+      if (planCount) parts.push(planCount+" plan(s)");
       if (menuCount > 0) parts.push(`${menuCount} menu(s)`);
       if (subscriptionCount > 0) parts.push(`${subscriptionCount} subscription(s)`);
       if (requestCount > 0) parts.push(`${requestCount} subscription request(s)`);

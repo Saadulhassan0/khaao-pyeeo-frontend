@@ -1,3 +1,5 @@
+import {apiRequest} from "../../services/apiClient";
+import {planKey} from "./planFormat";
 import HomeSections from "./HomeSections";
 import { useEffect, useState } from "react";
 import { plans, steps, benefits, customize, whatsappDigits } from "./landing";
@@ -27,9 +29,11 @@ const fallback = {
 };
 
 export default function HomePage() {
+  const [available,setAvailable] = useState([]);
   const [settings, setSettings] = useState(fallback);
 
   useEffect(() => {
+    apiRequest("/plans?summary=1").then(result=>setAvailable(result.plans)).catch(()=>{});
     fetchPublicWebsiteSettings(true)
       .then((data) => {
         document.title = data.websiteTitle || APP_CONFIG.brandName;
@@ -47,9 +51,20 @@ export default function HomePage() {
 
   const brand = settings.brandName || settings.businessName || APP_CONFIG.brandName;
 
+  const cards = customize(plans,"plan",settings.landing);
+  const published = available.map(plan=>{
+    const i = plans.findIndex(p=>p.link==="/plans/"+planKey(plan.id));
+    const source = cards[i];
+    return {
+      name: settings.landing?.["plan"+i+"name"] || plan.name+" Plan",
+      description: settings.landing?.["plan"+i+"description"] || plan.description || source?.description,
+      image: plan.cover || source?.image || "/images/basic-plan-food.jpg",
+      link: source?.link && source.link !== plans[i]?.link ? source.link : "/plans/"+plan.id, button: source?.button || "View menu",
+    };
+  });
   return (
     <HomeSections
-      plans={customize(plans, "plan", settings.landing)}
+      plans={[...published, cards[3]]}
       steps={customize(steps, "step", settings.landing)}
       benefits={customize(benefits, "benefit", settings.landing)}
       settings={settings}

@@ -65,7 +65,7 @@ export default function AdminFoodItemsListCard({
                       </div>
                     </td>
                     <td>{categoryObj?.name || "—"}</td>
-                    <td>{item.price == null ? "—" : Number(item.price).toFixed(2)}</td>
+                    <td>{item.price == null ? "Plan only" : Number(item.price).toFixed(2)}</td>
                     <td>
                       <span
                         className={`food-item-status ${

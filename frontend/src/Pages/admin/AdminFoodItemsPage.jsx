@@ -24,7 +24,7 @@ export default function AdminFoodItemsPage() {
     try {
       setLoading(true);
       const [foodResult, categoryResult] = await Promise.all([
-        apiRequest("/food"),
+        apiRequest("/food/admin"),
         apiRequest("/categories"),
       ]);
       setItems(foodResult.items || []);
@@ -88,10 +88,6 @@ export default function AdminFoodItemsPage() {
       return;
     }
 
-    if (price === "") {
-      setError("Price is required.");
-      return;
-    }
 
     try {
       setError("");
@@ -99,7 +95,7 @@ export default function AdminFoodItemsPage() {
         name: name.trim(),
         category,
         description: description.trim(),
-        price: Number(price),
+        price: price === "" ? null : Number(price),
         image: imagePreview || image,
         isAvailable: available,
       };

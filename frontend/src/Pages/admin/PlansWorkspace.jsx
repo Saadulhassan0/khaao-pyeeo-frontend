@@ -2,6 +2,7 @@ import AdminPlansPlanEditor from "./AdminPlansPlanEditor";
 import { Pencil, CheckCircle, CircleOff, Plus, Trash2 } from "lucide-react";
 
 export default function PlansWorkspace({
+  foods,
   plans,
   editingId,
   form,
@@ -20,15 +21,15 @@ export default function PlansWorkspace({
     <main className="admin-plans-page">
       <header className="admin-plans-header">
         <span>ADMINISTRATION</span>
-        <h1>Plan Management</h1>
+        <h1>Plans &amp; Menus</h1>
         <p>Create, edit and control plans shown across the website.</p>
       </header>
 
       <div className="admin-plans-notice">
-        <strong>Shared Plan Catalogue</strong>
+        <strong>One schedule per plan</strong>
         <p>
-          Active plans appear on Public, Customer and Corporate plan pages. Plans are stored in
-          MongoDB.
+          Assign five dishes before publishing. Old text-only plans need a schedule.
+          {" "}<a href="/admin/menus">Manage legacy menus for earlier orders</a>
         </p>
       </div>
 
@@ -48,8 +49,8 @@ export default function PlansWorkspace({
                   <h2>{plan.name} Plan</h2>
                 </div>
 
-                <span className={`admin-plan-status ${plan.active ? "active" : "inactive"}`}>
-                  {plan.active ? "Active" : "Inactive"}
+                <span className={`admin-plan-status ${plan.active && plan.ready ? "active" : "inactive"}`}>
+                  {plan.active ? (plan.ready ? "Active" : "Setup needed") : "Inactive"}
                 </span>
               </div>
 
@@ -60,7 +61,7 @@ export default function PlansWorkspace({
               <div className="admin-plan-details">
                 <div>
                   <span>Included Meals</span>
-                  <p>{plan.meals || "Not configured"}</p>
+                  <p>{plan.schedule?.length ? (plan.schedule.length === 5 ? "Weekly menu repeats" : "Four weekly menus") : plan.meals || "Not configured"}</p>
                 </div>
                 <div>
                   <span>Features</span>
@@ -114,6 +115,8 @@ export default function PlansWorkspace({
 
       {editingId && (
         <AdminPlansPlanEditor
+          key={editingId}
+          foods={foods}
           editingId={editingId}
           form={form}
           message={message}

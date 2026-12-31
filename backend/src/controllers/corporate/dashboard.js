@@ -58,6 +58,8 @@ export const getCorporateDashboard = async (req, res) => {
           upcoming: upcomingDeliveries,
         },
         subscription: currentSubscription,
+        active: subscriptions.filter(s=>s.status==="active"),
+        today: await Delivery.find({customer:customerId,scheduledDate:businessDay()}, "subscription scheduledDate status"),
         nextDelivery: nextDelivery ? nextDelivery.scheduledDate : null,
       },
     });

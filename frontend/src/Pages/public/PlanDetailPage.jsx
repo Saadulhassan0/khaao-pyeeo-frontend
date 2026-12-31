@@ -1,195 +1,73 @@
-import DurationOptions from "./DurationOptions";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/useAuth";
-import { ArrowLeft } from "lucide-react";
-import { apiRequest } from "../../services/apiClient";
-import { addCartItem } from "../../utils/cartStore";
-import "../../styles/components/plan-details.css";
+import {useState} from "react";
+import {useNavigate, useLocation, Link} from "react-router-dom";
+import {addCartItem} from "../../utils/cartStore";
+import {usePlans} from "./usePlans";
+import {Headcount} from "./PlansPage";
+import {PlanMenu, Features} from "./PlanMenu";
+import {money, cover} from "./planFormat";
 
-const planImages = {
-  basic: "/images/basic-plan-food.jpg",
-  standard: "/images/standard-plan-food.jpg",
-  premium: "/images/premium-plan-food.jpg",
-};
-
-export default function PlanDetailPage({ planType = "basic" }) {
+export default function PlanDetailPage({planType}) {
+  const shop = usePlans();
   const navigate = useNavigate();
-
-  const { user, loading: authLoading } = useAuth();
-
-  const [planData, setPlanData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    let mounted = true;
-
-    async function loadPlan() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const result = await apiRequest("/plans");
-        const plans = Array.isArray(result.plans) ? result.plans : [];
-        const selectedPlan = plans.find((item) => item.id === planType);
-
-        if (mounted) setPlanData(selectedPlan || null);
-      } catch (err) {
-        if (mounted) setError(err.message || "Unable to load this plan.");
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    }
-
-    loadPlan();
-
-    return () => {
-      mounted = false;
+  const location = useLocation();
+  const [choice,choose] = useState("");
+  const [error,setError] = useState("");
+  const plan = shop.plans.find(p=>p.id===planType) || shop.plans.find(p=>p.id===planType+"-plan");
+  if(shop.loading) return <main className="mealplan-page">Loading menu…</main>;
+  if(!plan) return <main className="mealplan-page"><p>{shop.error || "This plan is currently unavailable."}</p>
+    <Link to="/plans">Browse available plans</Link></main>;
+  const period = plan[choice+"Price"]!=null ? choice : plan.weeklyPrice!=null?"weekly":"monthly";
+  const monthly = period==="monthly";
+  const meals = monthly?20:5;
+  const price = shop.price(plan[period+"Price"]);
+  const admin = shop.user?.role==="admin";
+  function buy(direct) {
+    if(!shop.user) return navigate("/login",{state:{from:location}});
+    const item = {
+      id:plan.id+"-"+period, planId:plan.id, planName:plan.name+" Plan", duration:period,
+      menuType:monthly?"Monthly · 4 weeks":"Weekly", meals:meals+" meals per person",
+      price, quantity:shop.people, revision:plan.updatedAt, description:plan.description,
+      discount:shop.discount, schedule:plan.schedule.slice(0,meals).map(row=>({
+        day:row.day, week:row.week, description:shop.foods.find(f=>f._id===row.meal)?.name,
+      })),
     };
-  }, [planType]);
-
-  const display = {
-    name: planData ? `${planData.name} Plan` : "Plan Not Available",
-    image: planImages[planType] || "/images/basic-plan-food.jpg",
-    feature: planData?.features || "Plan features configured by Admin",
-  };
-
-  const menus = [
-    {
-      id: "weekly",
-      title: "Weekly Menu",
-      meals: "5 Meals a Week",
-      price: planData?.weeklyPrice ?? "",
-    },
-    {
-      id: "monthly",
-      title: "Monthly Menu",
-      meals: "20 Meals a Month",
-      price: planData?.monthlyPrice ?? "",
-    },
-  ];
-
-  function hasValidPrice(price) {
-    return (
-      price !== "" &&
-      price !== null &&
-      price !== undefined &&
-      Number.isFinite(Number(price)) &&
-      Number(price) >= 0
-    );
-  }
-
-  function isPlanAvailable() {
-    return Boolean(planData) && planData.active !== false;
-  }
-
-  function handleAddToCart(menu) {
-    if (user?.role === "admin") {
-      navigate("/admin/plans");
-      return;
-    }
-    if (!user) {
-      navigate("/login", {
-        state: { from: { pathname: `/plans/${planType}` } },
-      });
-      return;
-    }
-
-    setMessage("");
-
-    if (!isPlanAvailable()) {
-      setMessage("This plan is currently unavailable.");
-      return;
-    }
-
-    if (!hasValidPrice(menu.price)) {
-      setMessage(`${menu.title} price has not been set by the admin yet.`);
-      return;
-    }
-
-    const cartItem = {
-      id: `${planType}-${menu.id}`,
-      planId: planType,
-      planName: display.name,
-      menuType: menu.title,
-      duration: menu.id,
-      meals: menu.meals,
-      description: planData.description || "",
-      features: planData.features || "",
-      includedMeals: planData.meals || "",
-      price: Number(menu.price),
-      quantity: 1,
-    };
-
-    const saved = addCartItem(cartItem);
-
-    if (!saved) {
-      setMessage("Unable to add this option. Please try again.");
-      return;
-    }
-
+    if(direct) return navigate("/delivery-details",{state:{booking:{direct:true,items:[item],totalAmount:price}}});
+    if(!addCartItem(item)) return setError("Unable to save your cart.");
     navigate("/cart");
   }
-
-  if (loading) {
-    return (
-      <main className="plan-detail-page">
-        <p>Loading plan details...</p>
-      </main>
-    );
-  }
-
-  if (error || !planData) {
-    return (
-      <main className="plan-detail-page">
-        <h1>Plan Not Available</h1>
-        <p>{error || "This plan may have been removed or is currently inactive."}</p>
-        <button type="button" onClick={() => navigate("/plans")}>
-          Back to Plans
-        </button>
-      </main>
-    );
-  }
-
-  return (
-    <main className="plan-detail-page">
-      <header className="plan-screen-header">
-        <span
-          className="plan-back-arrow"
-          role="button"
-          tabIndex={0}
-          aria-label="Go back to previous page"
-          onClick={() => navigate(window.history.state?.idx ? -1 : "/plans")}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              navigate(window.history.state?.idx ? -1 : "/plans");
-            }
-          }}
-        >
-          <ArrowLeft size={20} />
-        </span>
-        <h1>{display.name}</h1>
-      </header>
-
-      <DurationOptions
-        authLoading={authLoading}
-        planData={planData}
-        display={display}
-        menus={menus}
-        hasValidPrice={hasValidPrice}
-        isPlanAvailable={isPlanAvailable}
-        admin={user?.role === "admin"}
-        handleAddToCart={handleAddToCart}
-      />
-
-      {message && (
-        <p className="plan-feedback-message" role="status">
-          {message}
-        </p>
-      )}
-    </main>
-  );
+  return <main className="mealplan-page">
+    <section className="mealplan-detail">
+      <Link to={shop.corporate?"/corporate/buy-plans":shop.user && !admin?"/customer/buy-plans":"/plans"}>← All plans</Link>
+      <div className="mealplan-columns">
+        <article className="mealplan-card">
+          <img className="mealplan-cover" src={cover(plan)} alt={plan.name}/>
+          <div className="mealplan-body">
+            <h1>{plan.name} Plan</h1><p>{plan.description}</p>
+            <Headcount shop={shop}/>
+            <div className="mealplan-switch">
+              {["weekly","monthly"].map(key=><button type="button" key={key}
+                disabled={plan[key+"Price"]==null} aria-pressed={period===key} onClick={()=>choose(key)}>
+                {key==="weekly"?"Weekly":"Monthly"}<br/>
+                {shop.discount==null?"—":money(shop.price(plan[key+"Price"]))}
+              </button>)}
+            </div>
+            <strong>{monthly?"20 meals over 4 weeks":"5 meals over 1 week"}{shop.corporate && " per person"}</strong>
+            <Features text={plan.features}/>
+          </div>
+        </article>
+        <article className="mealplan-card mealplan-body">
+          <h2>What’s on the menu?</h2>
+          <PlanMenu rows={plan.schedule} foods={shop.foods} monthly={monthly}/>
+          {shop.corporate && price!=null && <p>{shop.people} people × {money(plan[period+"Price"])} · {meals*shop.people} portions</p>}
+          <div className="mealplan-rate"><strong>Total</strong><strong>{price==null?"—":money(price)}</strong></div>
+          {admin ? <Link className="mealplan-primary" to="/admin/plans">Manage plans</Link> :
+            <div className="mealplan-actions">
+              <button className="plan-add-button" disabled={price==null} onClick={()=>buy(false)}>Add to Cart</button>
+              <button className="mealplan-primary" disabled={price==null} onClick={()=>buy(true)}>Buy Now</button>
+            </div>}
+          {error && <p role="alert">{error}</p>}
+        </article>
+      </div>
+    </section>
+  </main>;
 }

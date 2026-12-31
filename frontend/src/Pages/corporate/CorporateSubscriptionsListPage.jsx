@@ -115,10 +115,10 @@ export default function CorporateSubscriptionsListPage() {
           <section className="customer-subscription-card">
             <h2>No subscriptions yet</h2>
             <p className="customer-subscription-note">
-              Submit a subscription request from the Corporate Subscription page to get started.
+              Choose a meal plan for your team to get started.
             </p>
-            <Link to="/corporate/subscription" className="customer-view-button">
-              Create a Subscription Request
+            <Link to="/corporate/buy-plans" className="customer-view-button">
+              Browse plans
               <ArrowRight size={17} />
             </Link>
           </section>

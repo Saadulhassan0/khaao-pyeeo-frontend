@@ -67,6 +67,8 @@ export const updateRequest = async (req, res) => {
       });
     }
 
+    if (request.order && request.mealSchedule?.[0]?.week)
+      return res.status(409).json({message:"Review payment or cancel this booking in Orders."});
     const previousStatus = request.status;
 
     if (quotedPrice !== undefined) {

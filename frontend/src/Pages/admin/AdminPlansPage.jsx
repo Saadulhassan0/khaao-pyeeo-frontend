@@ -1,4 +1,5 @@
 import { useInitialLoad } from "../../hooks/useInitialLoad";
+import { days } from "../public/planFormat";
 import PlansWorkspace from "./PlansWorkspace";
 import { useState } from "react";
 import { apiRequest } from "../../services/apiClient";
@@ -8,7 +9,7 @@ const emptyForm = {
   name: "",
   description: "",
   features: "",
-  meals: "",
+  active: true, cover: "", schedule: [], meals: "",
   weeklyPrice: "",
   monthlyPrice: "",
 };
@@ -24,6 +25,7 @@ function createPlanId(name) {
 }
 
 export default function AdminPlansPage() {
+  const [foods, setFoods] = useState([]);
   const [plans, setPlans] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -34,7 +36,8 @@ export default function AdminPlansPage() {
   async function loadPlans() {
     try {
       setLoading(true);
-      const result = await apiRequest("/plans/admin");
+      const [result, food] = await Promise.all([apiRequest("/plans/admin"), apiRequest("/food/admin")]);
+      setFoods(food.items || []);
       setPlans(result.plans || []);
       setMessage("");
     } catch (error) {
@@ -48,11 +51,18 @@ export default function AdminPlansPage() {
 
   function startEditing(plan) {
     setEditingId(plan.id);
+    // Suggest only exact matches. The admin reviews weekday order before saving.
+    const names = (plan.meals || "").split(/\r?\n/).map(line=>line.replace(/,\s*$/,"").trim().toLowerCase()).filter(Boolean);
+    const suggested = names.length === 5 ? days.map((day,index)=>{
+      const matches = foods.filter(food=>food.isAvailable && food.name.trim().toLowerCase() === names[index]);
+      return {week:1,day,meal:matches.length===1 ? matches[0]._id : ""};
+    }) : [];
     setForm({
       name: plan.name || "",
       description: plan.description || "",
       features: plan.features || "",
       meals: plan.meals || "",
+      schedule: plan.schedule?.length ? plan.schedule : suggested, active: plan.active, cover: plan.cover || "",
       weeklyPrice: plan.weeklyPrice ?? "",
       monthlyPrice: plan.monthlyPrice ?? "",
     });
@@ -60,7 +70,7 @@ export default function AdminPlansPage() {
   }
 
   function startCreating() {
-    setEditingId("new");
+    setEditingId("__new__");
     setForm(emptyForm);
     setMessage("");
   }
@@ -97,6 +107,7 @@ export default function AdminPlansPage() {
 
     const payload = {
       ...form,
+      meals: form.schedule.length ? "" : form.meals,
       name: form.name.trim(),
       weeklyPrice: form.weeklyPrice === "" ? null : Number(form.weeklyPrice),
       monthlyPrice: form.monthlyPrice === "" ? null : Number(form.monthlyPrice),
@@ -106,7 +117,7 @@ export default function AdminPlansPage() {
       setSaving(true);
       setMessage("");
 
-      if (editingId === "new") {
+      if (editingId === "__new__") {
         const id = createPlanId(form.name);
 
         await apiRequest("/plans", {
@@ -114,7 +125,6 @@ export default function AdminPlansPage() {
           body: JSON.stringify({
             ...payload,
             id,
-            active: true,
           }),
         });
 
@@ -177,6 +187,7 @@ export default function AdminPlansPage() {
 
   return (
     <PlansWorkspace
+      foods={foods}
       plans={plans}
       editingId={editingId}
       form={form}

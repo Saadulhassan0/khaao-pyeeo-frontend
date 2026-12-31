@@ -1,3 +1,4 @@
+import {PlanMenu} from "../public/PlanMenu";
 import { CalendarDays, Clock } from "lucide-react";
 
 export default function CustomerSubscriptionSubscriptionCard({
@@ -38,14 +39,8 @@ export default function CustomerSubscriptionSubscriptionCard({
       </div>
 
       {mealSchedule.length > 0 && (
-        <ul className="customer-subscription-meals-list">
-          {mealSchedule.map((entry) => (
-            <li key={entry.day}>
-              <strong>{entry.day}:</strong>{" "}
-              {entry.meal?.name || (typeof entry.meal === "string" ? entry.meal : "—")}
-            </li>
-          ))}
-        </ul>
+        <PlanMenu rows={mealSchedule} monthly={subscription.duration==="monthly"}/>
+
       )}
 
       <div className="customer-subscription-details">

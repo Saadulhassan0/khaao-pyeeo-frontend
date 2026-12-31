@@ -2,6 +2,26 @@
 
 Open this folder in Visual Studio Code. Use Node.js 24 and npm. The customer-facing KHAAO PYEEO branding is preserved.
 
+## Review plans locally on Windows
+
+Run the following from PowerShell on the development machine. The existing QA launcher uses the test database and browser cache on E.
+
+~~~powershell
+Set-Location "E:\WEB\Khao Piyo Pro"
+.\Run-KhaoPiyo-E.cmd preview
+~~~
+
+Keep the terminal open. Three separate Chrome windows open with temporary admin, corporate and individual sessions. Use only sample data and a dummy proof image. This mode uses temporary MongoDB, simulated authentication and no email delivery. Close all preview windows to discard the preview. Use the normal development servers only when you intend to work with the database configured in backend/.env.
+
+1. Edit a plan under Plans & Menus. Check the cover, features and weekday food selectors. Switch to four weeks and change a dish in week 2. Preview and save.
+2. Refresh the customer catalogue. Preview a menu, open the plan, switch duration and inspect each week. Try Buy Now and Add to Cart separately.
+3. In the corporate window compare 9 and 10 people. This preview has a sample 10% discount starting at 10 people.
+4. Submit a test order and dummy payment proof. Open Payments as admin, review and verify. Refresh the customer subscription and schedule pages. Edit a plan and verify that the existing purchase keeps its original price and dishes.
+
+## Before publishing the new catalogue
+
+The example schedules exist only in the preview. Older typed meal lists do not identify food records. Add missing dishes in Food Items, then review each existing plan in Plans & Menus. Exact dish names can be suggested in weekday order. Confirm or correct each selection. A complete menu requires five available dishes or four weeks of five choices. The same dish may appear on multiple days. Confirm prices and preview before saving. Incomplete plans stay out of the storefront. Prepare these records before switching customer traffic to the new workflow.
+
 ## One free Render service for the website and API
 
 1. Use a private GitHub repository with render.yaml, backend and frontend at its root. Git ignores private .env files. Never upload those files, dependency folders or test data.
@@ -79,9 +99,9 @@ Open http://localhost:5173 and check http://localhost:5000/api/health for the co
 ## First use
 
 - Use an existing administrator. For an empty database only, run `node src/scripts/createAdmin.js` inside backend to create one interactively. No default admin password is shipped.
-- Configure categories, available meals, an active plan with prices and an active Monday–Friday menu. Enter payment accounts and optional WhatsApp and SMTP details in Admin Settings.
-- A customer can buy a plan and submit proof once for the order. Review the receipt under Admin → Payments and choose a weekday menu under Admin → Subscriptions. The two steps can happen in either order.
-- Corporate plan requests go to Admin → Subscriptions. A custom request needs a final quote and acceptance in Admin → Customization. Direct subscriptions are payable from the customer's subscription page.
+- Set up food categories and available dishes. In Plans & Menus, select the weekday schedule and set weekly or monthly prices. A monthly term spans 28 days and 20 weekday meals. Week 1 starts on activation day.
+- New individual and corporate plan orders retain their price and meal names at checkout. Verify proof once in Payments to activate all included plans. Rejecting proof allows resubmission. Only older orders without a stored schedule still need manual menu assignment after verification.
+- Custom requests retain the separate quote and approval process in Customization.
 - Generate deliveries in Admin → Deliveries. A verified payment, active subscription, date within the term and valid meal are required. End dates are exclusive. Renewals create a new subscription period and keep expired records.
 
 ## Repeat verification

@@ -19,7 +19,7 @@ export default function DeliveryDetailsPage() {
     name: user?.name || "",
     email: user?.email || "",
     phone: user?.phone || "",
-    address: "",
+    address: user?.corporateProfile?.companyAddress || "",
     instructions: "",
   });
   const [errors, setErrors] = useState({});
@@ -73,7 +73,7 @@ export default function DeliveryDetailsPage() {
         name: item.planName || item.name || "Item",
         description: item.description || "",
         quantity: item.quantity || 1,
-        unitPrice: Number(item.price || 0),
+        expectedTotal: item.price, revision: item.revision,
         duration: ["weekly", "monthly", "one_time"].includes(item.duration)
           ? item.duration
           : "one_time",
@@ -101,7 +101,7 @@ export default function DeliveryDetailsPage() {
         address: form.address.trim(),
       };
 
-      clearCart();
+      if (!selectedBooking.direct) clearCart();
       navigate("/booking-confirmation", {
         state: { booking: bookingForConfirmation, kind: "order" },
       });
@@ -117,9 +117,9 @@ export default function DeliveryDetailsPage() {
   return (
     <main className="delivery-page">
       <header className="delivery-header">
-        <Link to="/cart" className="delivery-back-link">
+        <Link to={selectedBooking.direct ? "/plans/"+selectedItems[0]?.planId : "/cart"} className="delivery-back-link">
           <ArrowLeft size={19} />
-          <span>Back to Cart</span>
+          <span>{selectedBooking.direct ? "Back to Plan" : "Back to Cart"}</span>
         </Link>
         <span className="delivery-brand">KHAAO PYEEO</span>
       </header>
@@ -131,6 +131,9 @@ export default function DeliveryDetailsPage() {
           <p>Please enter your contact and delivery information.</p>
         </div>
 
+        {selectedItems.map(item=><p key={item.id}>
+          {item.planName} · {item.menuType} · {item.quantity} person(s) · Rs. {item.price}
+        </p>)}
         {errors.cart && <p className="delivery-error">{errors.cart}</p>}
         {errors.submit && <p className="delivery-error">{errors.submit}</p>}
 
@@ -201,7 +204,7 @@ export default function DeliveryDetailsPage() {
           </button>
         </form>
 
-        <p className="delivery-demo-note">Booking records are stored in MongoDB.</p>
+        <p className="delivery-demo-note">Your meal schedule is reserved at checkout. Payment verification activates the plan.</p>
       </section>
     </main>
   );

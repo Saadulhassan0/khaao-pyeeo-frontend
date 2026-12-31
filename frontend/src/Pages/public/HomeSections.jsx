@@ -77,7 +77,7 @@ export default function HomeSections({
                 <h3>{plan.name}</h3>
                 <p>{plan.description}</p>
 
-                <Link to={admin ? "/admin/plans" : plan.link} className="plan-button">
+                <Link to={admin ? (plan.link==="/customize"?"/admin/customization":"/admin/plans") : plan.link} className="plan-button">
                   {admin ? "Manage plans" : plan.button} →
                 </Link>
               </div>

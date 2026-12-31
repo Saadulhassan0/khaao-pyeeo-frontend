@@ -1,3 +1,4 @@
+import { purchase } from "../../services/planSchedule.js";
 import { publish } from "../../alerts/publish.js";
 import { writeGroup } from "../../services/writeGroup.js";
 import { queueOrder } from "../../services/requests.js";
@@ -85,7 +86,7 @@ export const createOrder = async (req, res) => {
         }
         const food = await FoodItem.findById(item.itemId);
         product = food;
-        if (!food || !food.isAvailable) {
+        if (!food || !food.isAvailable || food.price == null) {
           return res.status(400).json({
             success: false,
             message: "Food item not found.",
@@ -124,7 +125,9 @@ export const createOrder = async (req, res) => {
         });
       }
 
-      const lineTotal = Number((quantity * authoritativePrice).toFixed(2));
+      const terms = itemType === "plan"
+        ? await purchase(product, item, quantity, req.user.accountType === "corporate")
+        : {lineTotal: Number((quantity * authoritativePrice).toFixed(2)), mealSchedule: []};
 
       normalizedItems.push({
         itemType,
@@ -133,13 +136,13 @@ export const createOrder = async (req, res) => {
         description: String(item.description || ""),
         quantity,
         unitPrice: authoritativePrice,
-        lineTotal,
+        ...terms,
         duration: ["weekly", "monthly"].includes(item.duration)
           ? item.duration
           : itemType === "plan"
             ? "weekly"
             : "one_time",
-        mealSchedule: [],
+
       });
     }
 
@@ -180,6 +183,7 @@ export const createOrder = async (req, res) => {
       data: order,
     });
   } catch (error) {
+    if (error.status === 409) return res.status(409).json({message:error.message});
     console.error("Create order error:", error);
 
     return res.status(500).json({

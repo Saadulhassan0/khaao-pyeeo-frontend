@@ -1,3 +1,4 @@
+import Today from "../customer/Today";
 import CorporateSummary from "./CorporateSummary";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -116,6 +117,7 @@ export default function CorporateDashboardPage() {
       <CorporateSidebar />
 
       <main className="customer-dashboard-content corporate-content">
+        <Today subscriptions={dashboard?.active || []} deliveries={dashboard?.today}/>
         <header className="corporate-welcome">
           <div>
             <p className="corporate-eyebrow">Corporate Account</p>

@@ -14,6 +14,8 @@ export async function queueOrder(order, user) {
           customerType: user.accountType,
           companyName: user.corporateProfile?.companyName,
           portions: item.quantity,
+          headcount: user.accountType === "corporate" ? item.quantity : undefined,
+          mealSchedule: item.mealSchedule,
           subscriptionType: "predefined",
           planName: item.name,
           duration: item.duration,
