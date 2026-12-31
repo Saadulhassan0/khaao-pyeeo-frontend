@@ -1,26 +1,10 @@
 # Khao Piyo Pro
 
-Open this folder in Visual Studio Code. Use Node.js 24 and npm. The customer-facing KHAAO PYEEO branding is preserved.
+Open this folder in Visual Studio Code. Use Node.js 24 and npm. The frontend contains the React website. The backend provides the Express API and connects to MongoDB. See [AUDIT.md](AUDIT.md) for session limits and activity history.
 
-## Review plans locally on Windows
+## Preparing the meal catalogue
 
-Run the following from PowerShell on the development machine. The existing QA launcher uses the test database and browser cache on E.
-
-~~~powershell
-Set-Location "E:\WEB\Khao Piyo Pro"
-.\Run-KhaoPiyo-E.cmd preview
-~~~
-
-Keep the terminal open. Three separate Chrome windows open with temporary admin, corporate and individual sessions. Use only sample data and a dummy proof image. This mode uses temporary MongoDB, simulated authentication and no email delivery. Close all preview windows to discard the preview. Use the normal development servers only when you intend to work with the database configured in backend/.env.
-
-1. Edit a plan under Plans & Menus. Check the cover, features and weekday food selectors. Switch to four weeks and change a dish in week 2. Preview and save.
-2. Refresh the customer catalogue. Preview a menu, open the plan, switch duration and inspect each week. Try Buy Now and Add to Cart separately.
-3. In the corporate window compare 9 and 10 people. This preview has a sample 10% discount starting at 10 people.
-4. Submit a test order and dummy payment proof. Open Payments as admin, review and verify. Refresh the customer subscription and schedule pages. Edit a plan and verify that the existing purchase keeps its original price and dishes.
-
-## Before publishing the new catalogue
-
-The example schedules exist only in the preview. Older typed meal lists do not identify food records. Add missing dishes in Food Items, then review each existing plan in Plans & Menus. Exact dish names can be suggested in weekday order. Confirm or correct each selection. A complete menu requires five available dishes or four weeks of five choices. The same dish may appear on multiple days. Confirm prices and preview before saving. Incomplete plans stay out of the storefront. Prepare these records before switching customer traffic to the new workflow.
+Older typed meal lists do not identify food records. Add missing dishes in Food Items, then review each existing plan in Plans & Menus. Exact dish names can be suggested in weekday order. Confirm or correct each selection. A complete menu requires five available dishes or four weeks of five choices. The same dish may appear on multiple days. Confirm prices and preview before saving. Incomplete plans stay out of the storefront. Prepare these records before switching customer traffic to the new workflow.
 
 ## One free Render service for the website and API
 
@@ -46,7 +30,7 @@ Under Social Media Links, choose Add Facebook, Add Instagram or Add Social Link.
 4. Install with npm ci --omit=dev and start with npm start. Check that /api/health reports the database as connected.
 5. Set VITE_API_BASE_URL to the API HTTPS address ending in /api and VITE_GOOGLE_CLIENT_ID to the matching public client ID. Keep VITE_GOOGLE_OPTIONAL_PASSWORD=false. Add the exact web origin to the Google OAuth client's authorized JavaScript origins.
 6. Build in frontend with npm ci --include=dev followed by npm run build. Publish only dist with the SPA fallback. Rebuild after changing any VITE variable. Keep Google sign-in popups allowed.
-7. Before accepting orders, check admin email codes, Google login, customer registration, a test request, email delivery and the public links on a phone. The qa directory is for local testing only.
+7. Before accepting orders, check admin email codes, Google login, customer registration, a test request, email delivery and the public links on a phone.
 
 ## Configure locally
 
@@ -103,17 +87,6 @@ Open http://localhost:5173 and check http://localhost:5000/api/health for the co
 - New individual and corporate plan orders retain their price and meal names at checkout. Verify proof once in Payments to activate all included plans. Rejecting proof allows resubmission. Only older orders without a stored schedule still need manual menu assignment after verification.
 - Custom requests retain the separate quote and approval process in Customization.
 - Generate deliveries in Admin → Deliveries. A verified payment, active subscription, date within the term and valid meal are required. End dates are exclusive. Renewals create a new subscription period and keep expired records.
-
-## Repeat verification
-
-On this E-drive installation run the following commands in PowerShell. The local launcher uses isolated MongoDB test data under E:/WEB/KhaoPiyo-QA-Data. It also needs a working Chrome installation and PowerShell 7.
-
-```powershell
-cd "E:\WEB\Khao Piyo Pro"
-.\Run-KhaoPiyo-E.cmd all
-```
-
-Use browser instead of all for just the browser suite and its API prerequisites. For a fresh installation use npm ci inside qa and run npm test. A fresh setup may download the MongoDB binary. Google, email and WhatsApp are simulated. Tests check that email-only flows attempt zero SMS messages. The separate offline sender test also exercises the optional SMS adapter with a fake provider. It never sends a real SMS.
 
 ## Admin and customer alerts
 
