@@ -1,3 +1,4 @@
+import { displayTerm, validateTerm } from "../services/subscriptionTerm.js";
 import { publish } from "../alerts/publish.js";
 import Subscription from "../models/Subscription.js";
 
@@ -7,7 +8,7 @@ export const getMySubscriptions = async (req, res) => {
       customer: req.user._id,
     }).populate("selectedMeals mealSchedule.meal", "name price description image");
 
-    res.json({ success: true, data: subscriptions });
+    res.json({ success: true, data: subscriptions.map(displayTerm), businessDate: businessDay() });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -19,7 +20,7 @@ export const getAllSubscriptions = async (req, res) => {
       .populate("customer", "name email phone")
       .populate("selectedMeals mealSchedule.meal", "name price description image");
 
-    res.json({ success: true, data: subscriptions });
+    res.json({ success: true, data: subscriptions.map(displayTerm), businessDate: businessDay() });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -58,25 +59,19 @@ export const updateSubscription = async (req, res) => {
       });
     }
 
+    if (!/^[a-f\d]{24}$/i.test(req.params.id))
+      return res.status(400).json({ message: "Invalid subscription ID." });
     const current = await Subscription.findById(req.params.id);
-    if (
-      current &&
-      new Date(updates.startDate ?? current.startDate) >=
-        new Date(updates.endDate ?? current.endDate) &&
-      (updates.endDate ?? current.endDate)
-    )
-      return res.status(400).json({ message: "End date must be after start date." });
-    const subscription = await Subscription.findByIdAndUpdate(req.params.id, updates, {
-      returnDocument: "after",
-      runValidators: true,
-    });
+    if (!current) return res.status(404).json({ message: "Subscription not found." });
+    const message = validateTerm(current, updates);
+    if (message) return res.status(400).json({ success: false, message });
 
-    if (!subscription) {
-      return res.status(404).json({
-        success: false,
-        message: "Subscription not found",
-      });
-    }
+    // Compare the saved term to avoid overwriting a concurrent payment or date edit.
+    const subscription = await Subscription.findOneAndUpdate({
+      _id: current._id, status: current.status, paymentStatus: current.paymentStatus,
+      startDate: current.startDate, endDate: current.endDate,
+    }, { $set: updates }, { returnDocument: "after", runValidators: true });
+    if (!subscription) return res.status(409).json({ message: "Subscription changed. Refresh and retry." });
 
     await publish({
       customer: subscription.customer,
@@ -98,15 +93,18 @@ export const runExpirySweep = async () => {
 
   const expiredSubscriptions = await Subscription.find({
     status: "active",
+    paymentStatus: "Verified",
     endDate: { $ne: null, $lte: now },
   });
 
   let expiredCount = 0;
 
   for (const subscription of expiredSubscriptions) {
-    subscription.status = "expired";
-    subscription.expiredAt = now;
-    await subscription.save();
+    const result = await Subscription.updateOne(
+      { _id: subscription._id, status: "active", paymentStatus: "Verified", endDate: subscription.endDate },
+      { $set: { status: "expired", expiredAt: now } },
+    );
+    if (!result.modifiedCount) continue;
     await publish({
       customer: subscription.customer,
       kind: "subscriptions",

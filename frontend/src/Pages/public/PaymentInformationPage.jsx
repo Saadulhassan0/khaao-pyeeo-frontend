@@ -23,6 +23,8 @@ export default function PaymentInformationPage() {
 
   const [websiteSettings, setWebsiteSettings] = useState({});
   const [loadingSettings, setLoadingSettings] = useState(true);
+  const [settingsError, setSettingsError] = useState(false);
+  const [attempt, retry] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -31,7 +33,7 @@ export default function PaymentInformationPage() {
       .then((data) => {
         if (active) setWebsiteSettings(data || {});
       })
-      .catch(() => {})
+      .catch(() => { if (active) setSettingsError(true); })
       .finally(() => {
         if (active) setLoadingSettings(false);
       });
@@ -39,7 +41,7 @@ export default function PaymentInformationPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
   function getAccountDetails(method) {
     if (method === "JazzCash") {
@@ -117,6 +119,7 @@ export default function PaymentInformationPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (loadingSettings || settingsError) return;
     setError("");
 
     if (!booking.reference && !booking.subscriptionId) {
@@ -202,6 +205,8 @@ export default function PaymentInformationPage() {
       saving={saving}
       setCopiedField={setCopiedField}
       loadingSettings={loadingSettings}
+      settingsError={settingsError}
+      retrySettings={()=>{setSettingsError(false);setLoadingSettings(true);retry(n=>n+1);}}
       accountDetails={accountDetails}
       handleProofChange={handleProofChange}
       handleSubmit={handleSubmit}

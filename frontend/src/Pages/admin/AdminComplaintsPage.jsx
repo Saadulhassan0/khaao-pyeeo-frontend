@@ -13,9 +13,9 @@ export default function AdminComplaintsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadComplaints() {
+  async function loadComplaints(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/complaints");
       setComplaints(result.data || []);
       setError("");
@@ -26,7 +26,7 @@ export default function AdminComplaintsPage() {
     }
   }
 
-  useInitialLoad(loadComplaints);
+  useInitialLoad(loadComplaints, true);
 
   async function handleStatusChange(id, status) {
     try {

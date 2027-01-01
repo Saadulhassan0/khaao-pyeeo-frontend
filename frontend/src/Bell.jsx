@@ -24,7 +24,7 @@ export default function Bell({ open, toggle }) {
   }, []);
   useEffect(() => {
     const control = new AbortController();
-    let timer, debounce;
+    let timer, debounce, connected = false;
     async function connect() {
       try {
         if (!sessionStorage.getItem(TOKEN_KEY)) return;
@@ -46,6 +46,8 @@ export default function Bell({ open, toggle }) {
             if (msg.includes("data:")) {
               if (first) {
                 first = false;
+                if (connected) window.dispatchEvent(new Event("kp:update"));
+                connected = true;
                 refresh();
                 continue;
               }

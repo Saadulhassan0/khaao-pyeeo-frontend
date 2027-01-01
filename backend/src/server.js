@@ -1,5 +1,6 @@
 import "dotenv/config";
 
+import { startAuditRetries } from "./audit/retry.js";
 import { startJobs } from "./alerts/worker.js";
 import cron from "node-cron";
 
@@ -16,6 +17,7 @@ const startServer = async () => {
 
     await connectDB();
     startJobs();
+    startAuditRetries();
 
     app.listen(PORT, () => {
       console.log(`KHAAO PYEEO server running on port ${PORT}`);

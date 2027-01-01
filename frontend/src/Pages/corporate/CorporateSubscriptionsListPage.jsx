@@ -46,9 +46,9 @@ export default function CorporateSubscriptionsListPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadSubscriptions() {
+  async function loadSubscriptions(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       setError("");
       const result = await apiRequest("/subscriptions/my");
       setSubscriptions(Array.isArray(result.data) ? result.data : []);
@@ -59,7 +59,7 @@ export default function CorporateSubscriptionsListPage() {
     }
   }
 
-  useInitialLoad(loadSubscriptions);
+  useInitialLoad(loadSubscriptions, true);
 
   function handlePayNow(subscription) {
     navigate("/payment-information", {
@@ -125,7 +125,8 @@ export default function CorporateSubscriptionsListPage() {
         )}
 
         {subscriptions.map((subscription) => {
-          const label = statusLabel(subscription.status);
+          const awaiting = subscription.status === "pending" && subscription.paymentStatus !== "Verified";
+          const label = awaiting ? "Awaiting payment" : statusLabel(subscription.status);
           const paymentStatus = subscription.paymentStatus || "Pending";
           const canPay =
             !["cancelled", "completed", "expired"].includes(subscription.status) &&
@@ -136,7 +137,7 @@ export default function CorporateSubscriptionsListPage() {
             : [];
 
           return (
-            <div key={subscription._id}>
+            <div id={"record-"+subscription._id} key={subscription._id}>
               <CorporateSubscriptionsListSubscriptionCard
                 formatDate={formatDate}
                 subscription={subscription}
@@ -167,7 +168,9 @@ export default function CorporateSubscriptionsListPage() {
                 )}
 
                 <p className="customer-subscription-note">
-                  Payment status is updated separately after administrator verification.
+                  {awaiting
+                    ? "Your subscription and delivery dates start when the administrator verifies payment."
+                    : "The administrator reviews payment proof on the Payments page."}
                 </p>
               </section>
             </div>

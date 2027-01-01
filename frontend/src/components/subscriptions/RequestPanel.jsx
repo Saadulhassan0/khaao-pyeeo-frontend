@@ -96,7 +96,7 @@ export default function RequestPanel({ admin = false, onChange }) {
       setError(e.message);
     }
   }, [admin]);
-  useInitialLoad(load);
+  useInitialLoad(load, true);
   return (
     <section className="request-panel">
       <h2>Subscription requests</h2>

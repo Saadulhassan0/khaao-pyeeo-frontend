@@ -50,9 +50,9 @@ export default function AdminReportsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadReports() {
+  async function loadReports(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const [orders, subs, payments, deliveries] = await Promise.all([
         apiRequest("/orders"),
         apiRequest("/subscriptions"),
@@ -119,7 +119,7 @@ export default function AdminReportsPage() {
     }
   }
 
-  useInitialLoad(loadReports);
+  useInitialLoad(loadReports, true);
 
   const records = useMemo(() => reports[activeReport] || [], [reports, activeReport]);
   const filtered = useMemo(

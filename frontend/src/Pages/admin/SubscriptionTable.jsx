@@ -1,6 +1,7 @@
 import { ClipboardList } from "lucide-react";
 
 export default function SubscriptionTable({
+  today,
   subscriptions,
   loading,
   filteredSubscriptions,
@@ -47,6 +48,10 @@ export default function SubscriptionTable({
                 ? subscription.customer.email
                 : "";
             const days = daysRemaining(subscription);
+            const verified = subscription.paymentStatus === "Verified";
+            const start = dateInputValue(subscription.startDate);
+            const end = dateInputValue(subscription.endDate);
+            const canActivate = verified && today && start && end && start < end && end > today;
 
             return (
               <tr id={"record-" + subscription._id} key={subscription._id}>
@@ -71,10 +76,12 @@ export default function SubscriptionTable({
                 <td>
                   <input
                     type="date"
-                    value={dateInputValue(subscription.startDate)}
+                    disabled={!verified}
+                    required
+                    value={start}
                     onChange={(event) =>
-                      handleUpdate(subscription._id, {
-                        startDate: event.target.value || null,
+                      event.target.value && handleUpdate(subscription._id, {
+                        startDate: event.target.value,
                       })
                     }
                     aria-label="Subscription start date"
@@ -84,11 +91,13 @@ export default function SubscriptionTable({
                 <td>
                   <input
                     type="date"
-                    value={dateInputValue(subscription.endDate)}
-                    min={dateInputValue(subscription.startDate) || undefined}
+                    disabled={!verified}
+                    required
+                    value={end}
+                    min={start ? new Date(Date.parse(start)+86400000).toISOString().slice(0,10) : undefined}
                     onChange={(event) =>
-                      handleUpdate(subscription._id, {
-                        endDate: event.target.value || null,
+                      event.target.value && handleUpdate(subscription._id, {
+                        endDate: event.target.value,
                       })
                     }
                     aria-label="Subscription end date"
@@ -134,10 +143,10 @@ export default function SubscriptionTable({
                     }
                     aria-label="Subscription status"
                   >
-                    <option value="pending">Pending</option>
-                    <option value="active">Active</option>
-                    <option value="paused">Paused</option>
-                    <option value="completed">Completed</option>
+                    <option value="pending">{verified ? "Pending" : "Awaiting payment"}</option>
+                    <option value="active" disabled={!canActivate}>Active</option>
+                    <option value="paused" disabled={!verified}>Paused</option>
+                    <option value="completed" disabled={!verified}>Completed</option>
                     <option value="cancelled">Cancelled</option>
                     <option value="expired">Expired</option>
                   </select>

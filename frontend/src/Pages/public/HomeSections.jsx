@@ -7,6 +7,8 @@ import { dashboard } from "../../dashboard";
 
 export default function HomeSections({
   plans,
+  loadError,
+  retry,
   steps,
   benefits,
   settings,
@@ -46,6 +48,9 @@ export default function HomeSections({
           {user ? "Dashboard" : c.login}
         </Link>
       </header>
+      {loadError && <div role="alert" className="kp-load-warning">
+        Could not load {loadError}. <button type="button" onClick={retry}>Retry</button>
+      </div>}
 
       <section className="home-hero">
         <div className="hero-content">

@@ -15,6 +15,7 @@ export default function PlanDetailPage({planType}) {
   const plan = shop.plans.find(p=>p.id===planType) || shop.plans.find(p=>p.id===planType+"-plan");
   if(shop.loading) return <main className="mealplan-page">Loading menu…</main>;
   if(!plan) return <main className="mealplan-page"><p>{shop.error || "This plan is currently unavailable."}</p>
+    {shop.error && <button type="button" onClick={shop.reload}>Retry</button>}
     <Link to="/plans">Browse available plans</Link></main>;
   const period = plan[choice+"Price"]!=null ? choice : plan.weeklyPrice!=null?"weekly":"monthly";
   const monthly = period==="monthly";

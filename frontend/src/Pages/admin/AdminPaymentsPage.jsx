@@ -16,9 +16,9 @@ function AdminPaymentsPage() {
 
   const [noteInputs, setNoteInputs] = useState({});
 
-  async function loadPayments() {
+  async function loadPayments(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/payments");
       setPayments(result.payments || []);
       setError("");
@@ -29,7 +29,7 @@ function AdminPaymentsPage() {
     }
   }
 
-  useInitialLoad(loadPayments);
+  useInitialLoad(loadPayments, true);
 
   const filteredPayments = useMemo(
     () =>

@@ -6,31 +6,27 @@ Open this folder in Visual Studio Code. Use Node.js 24 and npm. The frontend con
 
 Older typed meal lists do not identify food records. Add missing dishes in Food Items, then review each existing plan in Plans & Menus. Exact dish names can be suggested in weekday order. Confirm or correct each selection. A complete menu requires five available dishes or four weeks of five choices. The same dish may appear on multiple days. Confirm prices and preview before saving. Incomplete plans stay out of the storefront. Prepare these records before switching customer traffic to the new workflow.
 
-## One free Render service for the website and API
+## Current deployment
 
-1. Use a private GitHub repository with render.yaml, backend and frontend at its root. Git ignores private .env files. Never upload those files, dependency folders or test data.
-2. Use an Atlas Free database. Back up the existing data. A fresh database starts empty. To retain settings, use your existing Atlas database and matching encryption key. A localhost database cannot be reached from Render.
-3. In Brevo verify your sender and enable transactional mail. Generate a Brevo API key, separate from the SMTP password. Render Free blocks Gmail SMTP. Keep these variables empty locally to use saved SMTP. With Brevo configured, email uses the HTTPS API and the business name in place of the embedded logo.
-4. In Render select New > Blueprint and connect the private repository. Review the single Free service. Supply MONGODB_URI, JWT_SECRET, EMAIL_ENCRYPTION_KEY and GOOGLE_CLIENT_ID from your backend configuration, plus BREVO_API_KEY and BREVO_SENDER_EMAIL. Keep credentials in Render. Never paste the whole backend environment into the frontend.
-5. Allow the service's outbound IP ranges in Atlas Network Access. Redeploy after updating access if needed. The service sets the frontend address automatically. Do not copy a local FRONTEND_URL or PORT.
-6. Add the exact https://...onrender.com origin to the Google web client under Authorized JavaScript origins. Visit /api/health on that domain, check database connected, and test customer login, admin email codes, test email and a request before sharing. Share only the public URL. Admin access still needs an admin account.
-7. Free instances sleep after inactivity. Background work resumes on wake. Keep backups and monitor email limits. This setup is for a demonstration or pilot.
+The React frontend runs on [Vercel](https://khaao-pyeeo-frontend.vercel.app/). The Express API, notifications, expiry sweep and audit retry worker run on [Render](https://khaao-pyeeo-backend.onrender.com/api/health). MongoDB stores business records and account activity.
+
+Use the existing GitHub main branch. For an API change, check the deployed commit in Render and use Manual Deploy if needed. Confirm that the health endpoint reports a connected database. Check the Vercel deployment separately. The optional render.yaml blueprint builds both services on a single host and is unnecessary for the current deployment.
+
+### Separate host configuration
+
+1. Reserve two HTTPS addresses for the web app and API. Use Node 24. Keep both private .env files outside the upload and set variables using the hosting controls.
+2. Back up MongoDB. Use the existing database and encryption key to retain the saved contact, SMTP and account settings. Check database network access from the API host. Startup runs the subscription expiry sweep.
+3. Deploy the backend folder as one persistent Node service. Set MONGODB_URI, JWT_SECRET, EMAIL_ENCRYPTION_KEY, GOOGLE_CLIENT_ID, NODE_ENV=production and FRONTEND_URL to the exact web origin without a trailing slash. Use the port supplied by the host. Keep SMS_VERIFICATION_ENABLED=false. For Brevo, set BREVO_API_KEY and BREVO_SENDER_EMAIL on Render. The sender must be verified. Use SMTP only on hosts that allow it.
+4. Install with npm ci --omit=dev and start with npm start. Check that /api/health reports the database as connected.
+5. Set VITE_API_BASE_URL to the API HTTPS address ending in /api and VITE_GOOGLE_CLIENT_ID to the matching public client ID. Keep VITE_GOOGLE_OPTIONAL_PASSWORD=false. Add the exact web origin to the Google OAuth client's authorized JavaScript origins.
+6. Build in frontend with npm ci --include=dev followed by npm run build. Publish only dist with the SPA fallback. Rebuild after changing any VITE variable. Keep Google sign-in popups allowed.
+7. Before accepting orders, check admin email codes, Google login, customer registration, a test request, email delivery and the public links on a phone.
 
 ## Landing page settings
 
 Open Admin → Website Settings. Under Business Contact Details, enter the public WhatsApp Number separately from the Contact Number. Use 03XX XXXXXXX or +92 3XX XXXXXXX. Save Settings and reload the landing page. Contact Us displays the saved number. Tapping the link opens WhatsApp and leaves sending to the visitor. Clear the WhatsApp field to hide the link.
 
 Under Social Media Links, choose Add Facebook, Add Instagram or Add Social Link. Paste the full https:// address of each public profile. Save Settings. The links appear in About Us. Edit existing rows to change destinations or remove a row and save to hide it.
-
-## Alternative deployment on separate hosts
-
-1. Reserve two HTTPS addresses for the web app and API. Use Node 24. Keep both private .env files outside the upload and set variables using the hosting controls.
-2. Back up MongoDB. Use the existing database and encryption key to retain the saved contact, SMTP and account settings. Check database network access from the API host. Startup runs the subscription expiry sweep.
-3. Deploy the backend folder as one persistent Node service. Set MONGODB_URI, JWT_SECRET, EMAIL_ENCRYPTION_KEY, GOOGLE_CLIENT_ID, NODE_ENV=production and FRONTEND_URL to the exact web origin without a trailing slash. Use the port supplied by the host. Keep SMS_VERIFICATION_ENABLED=false. Allow outbound SMTP.
-4. Install with npm ci --omit=dev and start with npm start. Check that /api/health reports the database as connected.
-5. Set VITE_API_BASE_URL to the API HTTPS address ending in /api and VITE_GOOGLE_CLIENT_ID to the matching public client ID. Keep VITE_GOOGLE_OPTIONAL_PASSWORD=false. Add the exact web origin to the Google OAuth client's authorized JavaScript origins.
-6. Build in frontend with npm ci --include=dev followed by npm run build. Publish only dist with the SPA fallback. Rebuild after changing any VITE variable. Keep Google sign-in popups allowed.
-7. Before accepting orders, check admin email codes, Google login, customer registration, a test request, email delivery and the public links on a phone.
 
 ## Configure locally
 
@@ -46,9 +42,9 @@ Keep the included package.json and package-lock.json in each folder. Restore onl
 
 ### Email
 
-Every admin login requires a one-minute email code. It goes to the email on the individual admin account. The sender normally comes from your enabled MongoDB SMTP settings. Keep the existing encryption key. For a new installation or if saved SMTP is inaccessible, set ADMIN_SMTP_USER and ADMIN_SMTP_PASSWORD in backend/.env to a Gmail sender and its app password. This override only sends admin sign-in codes. Clear both after testing saved SMTP if you want to use it for admin codes too. Ensure you can read the admin mailbox before switching.
+Every admin login requires a one-minute email code. It goes to the email on the individual admin account. When BREVO_API_KEY is configured, Brevo takes precedence for sign-in codes and notifications. The following SMTP instructions apply only when Brevo is off. Keep the existing encryption key. For a new installation or if saved SMTP is inaccessible, set ADMIN_SMTP_USER and ADMIN_SMTP_PASSWORD in backend/.env to a Gmail sender and its app password. This override only sends admin sign-in codes. Clear both after testing saved SMTP if you want to use it for admin codes too. Ensure you can read the admin mailbox before switching.
 
-Customer codes, recovery links, receipts and alerts use Admin → Website Settings → Email Settings. Enable SMTP and send a test to your inbox. For Gmail use smtp.gmail.com with port 465 and secure enabled, an authorized sender, its full email as username and its app password. Never use your ordinary Google password. If you cannot receive an admin code, check the recipient account, sender configuration, spam and provider logs. No default code is provided.
+For SMTP delivery of customer codes, recovery links, receipts and alerts, use Admin → Website Settings → Email Settings. Enable SMTP and send a test to your inbox. For Gmail use smtp.gmail.com with port 465 and secure enabled, an authorized sender, its full email as username and its app password. Never use your ordinary Google password. If you cannot receive an admin code, check the recipient account, sender configuration, spam and provider logs. No default code is provided.
 
 ### Email-only verification
 
@@ -58,7 +54,7 @@ SMS_VERIFICATION_ENABLED defaults to false. Leave it unset or false in backend/.
 - Existing customers can sign in with email and password or a linked Google account. Returning customers are never asked for a phone number at sign-in while SMS is disabled. New Google customers see the email from their selected account and can add a separate Khao Piyo password if desired. A Google-only user can set a password later using the email recovery link. New profiles still need a delivery contact. If an old verification screen is open, restart sign-in.
 - Use 11 local digits starting with 03. The app checks format and uniqueness, and does not verify SIM ownership. A contact number cannot be used to sign in unless it was previously verified. Changing the contact requires the current password and a code sent to the existing account email. The replacement number is unverified.
 - Admin sign-in still requires an email code. Codes expire 60 seconds after issuance, including delivery time. Five incorrect attempts exhaust the code. After the countdown, use Resend code. Pending verification closes after 30 minutes. The password recovery link has its own expiry.
-- Keep the saved SMTP configuration enabled for customer codes. Test from a separate inbox before public launch. Do not share OTPs or secrets.
+- Use Brevo or a working SMTP configuration for customer codes. Test from a separate inbox before public launch. Do not share OTPs or secrets.
 
 ## Start the application
 
@@ -91,8 +87,8 @@ Open http://localhost:5173 and check http://localhost:5000/api/health for the co
 ## Admin and customer alerts
 
 1. Keep the working backend and frontend environment values. Check the new verification settings above. Test first on a copy of the database. Ensure that the active admin accounts have the intended private sign-in email addresses. Every active admin receives customer details.
-2. In Admin → Website Settings → Email Settings, check that SMTP is enabled and send a test to a mailbox you control. Keep EMAIL_ENCRYPTION_KEY unchanged. An SMTP test checks outgoing mail. To verify routing, submit a customization with a separate customer account and check both inboxes.
-3. In Notifications & WhatsApp, keep customer email updates on and automatic WhatsApp off. Expand Recent messages and click Refresh to inspect the queue. The customer toggle applies to ordinary customer updates. Admin and security mail still require working SMTP. No Zapier connection is used.
+2. Check your verified sender in Brevo. If using SMTP instead, send a test from Admin → Website Settings → Email Settings. Keep EMAIL_ENCRYPTION_KEY unchanged. An SMTP test checks outgoing mail. To verify routing, submit a customization with a separate customer account and check both inboxes.
+3. In Notifications & WhatsApp, keep customer email updates on and automatic WhatsApp off. Expand Recent messages and click Refresh to inspect the queue. The customer toggle applies to ordinary customer updates. Admin and security mail still require Brevo or working SMTP. No Zapier connection is used.
 4. Check the customer message titled “Customization request submitted” and staff message titled “New Customization Request Received”. Staff recipients are read from active administrator accounts at dispatch. Business Email is a public contact address. Changing that field does not change the login address. When replacing an administrator, disable the old account and verify the new account. Existing jobs associated with a disabled admin are skipped.
 5. The Chat with customer button opens a manual WhatsApp conversation. The Review button points to FRONTEND_URL. A localhost link in a mobile email only works if the website runs on that same device. For phone access, configure a reachable site URL and matching OAuth origins.
 6. The admin bell records successful account and management actions. Give each staff member a separate account. A shared password means activity can only be attributed to the account. On unfamiliar activity, check the affected record and use password recovery to invalidate earlier application sessions. A login from an already linked Google account may also require reviewing that Google account.
@@ -105,9 +101,17 @@ Open http://localhost:5173 and check http://localhost:5000/api/health for the co
 - Use the bell for recent activity and Complaints for replies. A signed-in admin is restricted to management. Use a separate customer account for checkout.
 - In Website Settings open Landing page editor. Upload, remove or restore images. Save after the preview changes. For a plan button use the path of a configured, active plan. Check public links after renaming or removing plans.
 
+## Payment, delivery and refresh behaviour
+
+Approval creates a payable subscription with no term dates. The customer sees Awaiting payment. Rejected proof can be resubmitted. Verification starts the 7-day or 28-day period on the Pakistan business date. Admins cannot activate unpaid records or clear dates. Reactivation requires a valid range ending after today.
+
+The individual and corporate schedules show delivery status, portions, meal, booking reference and customer-visible notes. Use the notification bell to open a specific delivery. Never enter private staff comments in delivery notes.
+
+Open dashboard lists refresh when notifications arrive, when the tab becomes visible, on reconnection and periodically while visible. Settings forms retain unsaved work. The API shares public plan and website settings reads for up to 30 seconds per process. Changes to plan, food and settings records invalidate the relevant cache in that process. Prices and availability are checked against MongoDB at checkout.
+
 ## Hosting checklist
 
-Publish the frontend dist output after setting VITE_API_BASE_URL to the HTTPS API origin ending in /api. SPA fallback files are supplied for Netlify and Vercel. Deploy backend separately to a persistent Node host with MongoDB, outbound SMTP and HTTPS access. Set FRONTEND_URL to the exact production frontend origin without a trailing slash. Update Google authorized origins as well. Keep API secrets in the host environment. A frontend-only deployment will not run the API or workers.
+Publish the frontend dist output after setting VITE_API_BASE_URL to the HTTPS API origin ending in /api. SPA fallback files are supplied for Netlify and Vercel. Deploy backend separately to a persistent Node host with MongoDB, HTTPS access and a configured email provider. Set FRONTEND_URL to the exact production frontend origin without a trailing slash. Update Google authorized origins as well. Keep API secrets in the host environment. A frontend-only deployment will not run the API or workers.
 
 Use a single backend instance initially for live bell updates. Allow unbuffered streaming for /api/alerts/events. Notifications are persisted, but live signals are process-local. Multi-instance hosting needs a shared event transport. Use a replica set, backups, monitoring and access controls. Test on staging before switching DNS.
 
@@ -123,5 +127,5 @@ Use Website Settings > Notifications & WhatsApp > Automatic admin WhatsApp alert
 > Khao Piyo update for request {{1}}. Customer {{2}}, contact {{3}}, account {{4}}, company {{5}}. Serving {{6}} people for {{7}}. Details — {{8}}. Contact and notes — {{9}}. Review at {{10}} using your administrator account.
 
 4. Under Notifications & WhatsApp, enable automatic alerts, select Customization and any other topics, and save notifications. Use Send WhatsApp test only when ready to message the saved business number. Refresh Recent messages to check results. Each send and retry reads the latest saved WhatsApp number. Changes do not recall earlier messages. Long details are shortened in the template. Open the dashboard for the complete request.
-5. Configure SMTP in Email Settings and enable customer email updates. Keep EMAIL_ENCRYPTION_KEY stable. Verification and password recovery are independent of the business email toggle. Review the inbox, spam folder and provider logs during staging. No provider secrets are included.
+5. Configure Brevo on the backend or SMTP in Email Settings and enable customer email updates. Keep EMAIL_ENCRYPTION_KEY stable. Verification and password recovery are independent of the business email toggle. Review the inbox, spam folder and provider logs during staging. No provider secrets are included.
 6. The backend must stay running. A MongoDB queue retries transient failures up to four total attempts. Submitted means the provider accepted the call. This app does not track delivery or read receipts. Failed submissions create an admin alert. A server crash during an external call can result in a repeat message. Check the reference before taking action.

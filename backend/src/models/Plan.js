@@ -1,3 +1,4 @@
+import { invalidateOnWrite } from "../services/publicCache.js";
 import mongoose from "mongoose";
 
 const planSchema = new mongoose.Schema(
@@ -52,4 +53,5 @@ const planSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+invalidateOnWrite(planSchema, "plans");
 export default mongoose.model("Plan", planSchema);

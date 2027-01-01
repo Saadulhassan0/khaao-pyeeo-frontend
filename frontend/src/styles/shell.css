@@ -1,3 +1,20 @@
 @import "./notifications.css";
 @import "./forms.css";
 @import "./responsive.css";
+
+.kp-load-warning {
+  margin: 12px auto;
+  max-width: 64rem;
+  padding: 12px 18px;
+  background: #fff1de;
+  color: #743316;
+  text-align: center;
+}
+.kp-load-warning button {
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}

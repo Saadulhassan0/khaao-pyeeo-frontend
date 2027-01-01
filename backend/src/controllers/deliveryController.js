@@ -9,9 +9,9 @@ export const getMyDeliveries = async (req, res) => {
     const deliveries = await Delivery.find({
       customer: req.user._id,
     })
-      .populate("subscription")
-      .populate("foodItem", "name price image")
-      .sort({ scheduledDate: 1 });
+      .populate("subscription", "bookingReference planName")
+      .populate("foodItem", "name")
+      .sort({ scheduledDate: 1, _id: 1 }).lean();
 
     return res.json({
       success: true,
@@ -29,9 +29,9 @@ export const getAllDeliveries = async (req, res) => {
   try {
     const deliveries = await Delivery.find()
       .populate("customer", "name email phone")
-      .populate("subscription")
-      .populate("foodItem", "name price image")
-      .sort({ scheduledDate: 1 });
+      .populate("subscription", "bookingReference planName")
+      .populate("foodItem", "name")
+      .sort({ scheduledDate: 1, _id: 1 }).lean();
 
     return res.json({
       success: true,

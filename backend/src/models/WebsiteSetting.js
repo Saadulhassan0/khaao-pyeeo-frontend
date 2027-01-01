@@ -1,3 +1,4 @@
+import { invalidateOnWrite } from "../services/publicCache.js";
 import mongoose from "mongoose";
 
 const footerSectionSchema = new mongoose.Schema(
@@ -88,4 +89,5 @@ const websiteSettingSchema = new mongoose.Schema(
   },
 );
 
+invalidateOnWrite(websiteSettingSchema, "settings");
 export default mongoose.model("WebsiteSetting", websiteSettingSchema);

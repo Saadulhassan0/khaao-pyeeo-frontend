@@ -11,9 +11,9 @@ function AdminBookingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadBookings() {
+  async function loadBookings(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/orders");
       setBookingRecords(result.data || []);
       setError("");
@@ -24,7 +24,7 @@ function AdminBookingsPage() {
     }
   }
 
-  useInitialLoad(loadBookings);
+  useInitialLoad(loadBookings, true);
 
   const filteredBookings = useMemo(() => {
     return bookingRecords.filter((booking) => {

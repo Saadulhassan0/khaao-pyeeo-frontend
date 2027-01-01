@@ -77,7 +77,7 @@ export const updatePaymentStatus = async (req, res) => {
       await publish({
         customer: payment.customer, kind: "subscriptions", id: request.id,
         title: "Subscription activated",
-        message: request.planName + " · " + request.duration + " · " + payment.bookingReference,
+        message: (request.planName || "Custom subscription") + " · " + request.duration + " · " + payment.bookingReference,
       });
     }
     reviewed.paymentProof = undefined;

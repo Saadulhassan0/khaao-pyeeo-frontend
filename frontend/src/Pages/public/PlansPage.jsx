@@ -20,7 +20,7 @@ export function Catalogue({title="Our meal plans"}) {
   const query = shop.corporate ? "?people="+shop.people : "";
   const plans = [...shop.plans].sort((a,b)=>(a.weeklyPrice??Infinity)-(b.weeklyPrice??Infinity));
   return <section className="mealplan-shop">
-    <header><h1>{title}</h1><button type="button" onClick={shop.reload}>Refresh</button></header>
+    <header><h1>{title}</h1><button type="button" onClick={shop.reload}>{shop.error ? "Retry" : "Refresh"}</button></header>
     <Headcount shop={shop}/>
     {shop.error && <p role="alert">{shop.error}</p>}
     {shop.loading ? <p>Loading plans…</p> : <>

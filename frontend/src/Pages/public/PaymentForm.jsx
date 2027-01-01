@@ -14,6 +14,8 @@ export default function PaymentForm({
   saving,
   setCopiedField,
   loadingSettings,
+  settingsError,
+  retrySettings,
   accountDetails,
   handleProofChange,
   handleSubmit,
@@ -73,7 +75,9 @@ export default function PaymentForm({
 
           <div className="bank-details-card">
             <h2>{accountDetails.title}</h2>
-            {loadingSettings ? (
+            {settingsError ? (
+              <p role="alert">Payment details could not load. <button type="button" onClick={retrySettings}>Retry</button></p>
+            ) : loadingSettings ? (
               <p>Loading account details...</p>
             ) : (
               <>
@@ -129,7 +133,7 @@ export default function PaymentForm({
 
           {error && <p className="payment-pending-message">{error}</p>}
 
-          <button type="submit" disabled={submitted || saving}>
+          <button type="submit" disabled={submitted || saving || loadingSettings || settingsError}>
             {submitted
               ? "Payment Details Submitted"
               : saving

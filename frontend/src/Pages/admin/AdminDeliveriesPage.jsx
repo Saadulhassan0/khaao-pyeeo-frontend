@@ -23,9 +23,9 @@ export default function AdminDeliveriesPage() {
   const [editStatus, setEditStatus] = useState("");
   const [editNotes, setEditNotes] = useState("");
 
-  async function loadDeliveries() {
+  async function loadDeliveries(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/deliveries");
       setDeliveries(result.data || []);
       setError("");
@@ -36,7 +36,7 @@ export default function AdminDeliveriesPage() {
     }
   }
 
-  useInitialLoad(loadDeliveries);
+  useInitialLoad(loadDeliveries, true);
 
   const statuses = useMemo(
     () => [...new Set(deliveries.map((d) => d.status).filter(Boolean))],

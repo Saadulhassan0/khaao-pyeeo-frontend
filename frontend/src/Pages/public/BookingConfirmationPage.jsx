@@ -13,14 +13,18 @@ export default function BookingConfirmationPage() {
   const { user } = useAuth();
   const location = useLocation();
   const [WHATSAPP_BUSINESS_NUMBER, setNumber] = useState("");
-  useInitialLoad(async () => {
+  const [failed, setFailed] = useState(false);
+  async function loadContact() {
+    setFailed(false);
     try {
       const details = await fetchPublicWebsiteSettings();
       setNumber(whatsappDigits(details.whatsapp));
     } catch {
       setNumber("");
+      setFailed(true);
     }
-  });
+  }
+  useInitialLoad(loadContact);
 
   const booking = location.state?.booking || null;
   const bookingItems = Array.isArray(booking?.items) ? booking.items : [];
@@ -54,6 +58,7 @@ export default function BookingConfirmationPage() {
 
         <p className="confirmation-label">KHAAO PYEEO</p>
         <h1>Booking Request Submitted!</h1>
+        {failed && <p role="alert">Could not load WhatsApp contact details. <button type="button" onClick={loadContact}>Retry</button></p>}
 
         <p className="confirmation-description">
           Thank you for choosing KHAAO PYEEO. Your booking request has been saved. Your reference is

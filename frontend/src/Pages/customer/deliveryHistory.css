@@ -1,0 +1,16 @@
+.kp-deliveries { margin: 20px 0; overflow-wrap: anywhere; }
+.kp-deliveries h2 { font-size: 1.2rem; margin: 0 0 12px; }
+.kp-deliveries article {
+  margin-bottom: 10px;
+  padding: 15px;
+  border: 1px solid #ecdaca;
+  border-radius: 14px;
+  background: #fff;
+  scroll-margin-top: 90px;
+}
+.kp-deliveries article[aria-current=true] { border-color: #883e20; background: #fff1de; }
+.kp-deliveries article > div { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.kp-deliveries strong { margin-right: auto; }
+.kp-deliveries span { color: #743316; background: #fae6d2; padding: 5px 10px; border-radius: 16px; }
+.kp-deliveries p { font-size: .92rem; margin: 6px 0 0; }
+.kp-deliveries button { background: #803d22; color: white; padding: 10px; border: 0; border-radius: 10px; cursor: pointer; }

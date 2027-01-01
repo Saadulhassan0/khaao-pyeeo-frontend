@@ -18,9 +18,9 @@ export default function AdminOverviewPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadStats() {
+  async function loadStats(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/admin/dashboard/stats");
       setStats(result.data || null);
       setError("");
@@ -31,7 +31,7 @@ export default function AdminOverviewPage() {
     }
   }
 
-  useInitialLoad(loadStats);
+  useInitialLoad(loadStats, true);
 
   const overviewStats = stats
     ? [

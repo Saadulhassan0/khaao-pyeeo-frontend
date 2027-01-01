@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
-import AuditEvent,{days} from "./store.js";
+import {recordEvent} from "./retry.js";
+import {days} from "./store.js";
 import {deviceInfo, networkInfo, sessionRef} from "./context.js";
 
 const actions = {
@@ -49,7 +50,7 @@ async function write(req,res,body,path) {
   const issued=ok && typeof body.token==="string" && key==="auth" ? jwt.decode(body.token)?.jti : null;
   const result=!ok ? "Failed" : body.pending ? "Pending" : "Success";
   const at=new Date();
-  await AuditEvent.create({
+  await recordEvent({
     account, kind:actor?.role==="admin"?"admin":actor?.accountType,
     at,purgeAt:new Date(+at+days*86400000), result,status:res.statusCode,group,
     action:describe(req,res,body,path,key,ok),

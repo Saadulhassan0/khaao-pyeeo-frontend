@@ -1,3 +1,4 @@
+import { displayTerm } from "../../services/subscriptionTerm.js";
 import { businessDay } from "../../services/businessDay.js";
 import Subscription from "../../models/Subscription.js";
 import Delivery from "../../models/Delivery.js";
@@ -41,8 +42,9 @@ export const getCorporateDashboard = async (req, res) => {
         }).sort({ scheduledDate: 1 }),
       ]);
 
+    const terms = subscriptions.map(displayTerm);
     const currentSubscription =
-      subscriptions.find((item) => item.status === "active") || subscriptions[0] || null;
+      terms.find((item) => item.status === "active") || terms[0] || null;
 
     return res.json({
       success: true,
@@ -58,7 +60,7 @@ export const getCorporateDashboard = async (req, res) => {
           upcoming: upcomingDeliveries,
         },
         subscription: currentSubscription,
-        active: subscriptions.filter(s=>s.status==="active"),
+        active: terms.filter(s=>s.status==="active"),
         today: await Delivery.find({customer:customerId,scheduledDate:businessDay()}, "subscription scheduledDate status"),
         nextDelivery: nextDelivery ? nextDelivery.scheduledDate : null,
       },

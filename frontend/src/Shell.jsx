@@ -41,13 +41,14 @@ export default function Shell() {
       const el = document.getElementById(target);
       if (el) {
         el.scrollIntoView({ block: "center" });
+        if (id) el.animate?.([{outline:"3px solid #a84e22"},{outline:"3px solid transparent"}],1800);
         observer.disconnect();
       }
     };
     const observer = new MutationObserver(find);
     observer.observe(document.body, { childList: true, subtree: true });
     find();
-    const end = setTimeout(() => observer.disconnect(), 8000);
+    const end = setTimeout(() => observer.disconnect(), 65000);
     return () => {
       clearTimeout(end);
       observer.disconnect();

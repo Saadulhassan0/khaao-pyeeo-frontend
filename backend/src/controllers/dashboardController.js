@@ -39,7 +39,13 @@ export const getDashboardStats = async (req, res) => {
 
       SubscriptionRequest.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
 
-      Subscription.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
+      Subscription.aggregate([{ $group: {
+        _id: { $cond: [
+          { $and: [{ $eq: ["$status", "active"] }, { $ne: ["$paymentStatus", "Verified"] }] },
+          "pending", "$status",
+        ] },
+        count: { $sum: 1 },
+      } }]),
 
       Delivery.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
 

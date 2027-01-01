@@ -42,17 +42,16 @@ function toPublicSettings(document) {
   return { ...defaults, ...publicFields };
 }
 
+import { publicRead } from "../services/publicCache.js";
+
 export async function getPublicWebsiteSettings(req, res, next) {
   try {
-    const settings = await WebsiteSetting.findOne(
-      { key: "public" },
-      req.query.compact === "1" ? "-landing" : "",
-    ).lean();
-
-    res.json({
-      success: true,
-      settings: toPublicSettings(settings),
+    const compact = req.query.compact === "1";
+    const settings = await publicRead("settings:"+compact, async () => {
+      const row = await WebsiteSetting.findOne({key:"public"},compact ? "-landing" : "").lean();
+      return toPublicSettings(row);
     });
+    res.set("Cache-Control","no-store").json({ success:true, settings });
   } catch (error) {
     next(error);
   }

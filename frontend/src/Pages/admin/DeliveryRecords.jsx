@@ -70,7 +70,7 @@ export default function DeliveryRecords({
                 <th>Date</th>
                 <th>Meal</th>
                 <th>Status</th>
-                <th>Delivery Notes</th>
+                <th>Customer-visible notes</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -129,7 +129,7 @@ export default function DeliveryRecords({
                           className="delivery-status-input"
                           value={editNotes}
                           onChange={(e) => setEditNotes(e.target.value)}
-                          placeholder="Notes"
+                          placeholder="Notes visible to the customer"
                         />
                       ) : (
                         item.deliveryNotes || "—"

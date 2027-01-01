@@ -63,9 +63,9 @@ export default function CorporateComplaintsPage() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  async function loadComplaints() {
+  async function loadComplaints(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       setError("");
       const result = await apiRequest("/complaints/my");
       setComplaints(Array.isArray(result.data) ? result.data : []);
@@ -76,7 +76,7 @@ export default function CorporateComplaintsPage() {
     }
   }
 
-  useInitialLoad(loadComplaints);
+  useInitialLoad(loadComplaints, true);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -195,7 +195,7 @@ export default function CorporateComplaintsPage() {
           ) : (
             <div className="corporate-complaint-list">
               {complaints.map((complaint) => (
-                <article className="corporate-complaint-item" key={complaint._id}>
+                <article className="corporate-complaint-item" id={"record-"+complaint._id} key={complaint._id}>
                   <div className="corporate-complaint-item-heading">
                     <h3>{complaint.subject || categoryLabel(complaint.category)}</h3>
                     <span>{statusLabel(complaint.status)}</span>

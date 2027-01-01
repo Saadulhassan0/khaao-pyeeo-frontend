@@ -1,7 +1,7 @@
 import Subscription from "../models/Subscription.js";
 import Order from "../models/Order.js";
 import Food from "../models/FoodItem.js";
-import { computeEndDate, businessDay } from "./businessDay.js";
+import { initialTerm } from "./subscriptionTerm.js";
 import { computePredefinedPrice, validMealSchedule, loadMenuSchedule } from "./planRules.js";
 
 function fail(message) {
@@ -19,7 +19,7 @@ export async function activate(request, menuId) {
     (!order || order.status === "cancelled" || order.paymentStatus === "refunded")
   )
     fail("Order is no longer available.");
-  if (!order && (await Subscription.exists({ customer, status: "active" })))
+  if (!order && (await Subscription.exists({ customer, status: "active", paymentStatus: "Verified" })))
     fail("An active subscription already exists.");
   if (order && order.paymentStatus !== "paid") fail("Verify this order's payment first.");
   const purchased = order && request.subscriptionType === "predefined" &&
@@ -56,8 +56,8 @@ export async function activate(request, menuId) {
     (await Food.countDocuments({ _id: { $in: ids }, isAvailable: true })) !== ids.length
   )
     fail("Replace unavailable meals.");
-  const startDate = businessDay();
-  const renewal = await Subscription.exists({ customer, status: "expired" });
+  const paid = order?.paymentStatus === "paid";
+  const renewal = paid && await Subscription.exists({ customer, status: "expired" });
   const {
     customerType,
     companyName,
@@ -84,11 +84,9 @@ export async function activate(request, menuId) {
     portions: headcount || request.portions || 1,
     mealSchedule: meals,
     price,
-    startDate,
-    endDate: computeEndDate(startDate, duration),
+    ...initialTerm(duration, paid),
     reactivatedAt: renewal ? new Date() : undefined,
-    paymentStatus: order?.paymentStatus === "paid" ? "Verified" : "Pending",
+    paymentStatus: paid ? "Verified" : "Pending",
     bookingReference: order?.reference || "SR-" + request.id,
-    status: "active",
   });
 }

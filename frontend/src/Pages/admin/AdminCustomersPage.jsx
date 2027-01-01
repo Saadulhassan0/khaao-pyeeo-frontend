@@ -12,9 +12,9 @@ export default function AdminCustomersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadCustomers() {
+  async function loadCustomers(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/admin/customers");
       setCustomers(result.data || []);
       setError("");
@@ -25,7 +25,7 @@ export default function AdminCustomersPage() {
     }
   }
 
-  useInitialLoad(loadCustomers);
+  useInitialLoad(loadCustomers, true);
 
   const filteredCustomers = useMemo(() => {
     return customers.filter((customer) => {

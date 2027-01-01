@@ -58,9 +58,9 @@ export default function CustomerComplaintsPage() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  async function loadComplaints() {
+  async function loadComplaints(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       setError("");
       const result = await apiRequest("/complaints/my");
       setComplaints(Array.isArray(result.data) ? result.data : []);
@@ -71,7 +71,7 @@ export default function CustomerComplaintsPage() {
     }
   }
 
-  useInitialLoad(loadComplaints);
+  useInitialLoad(loadComplaints, true);
 
   async function handleSubmit(event) {
     event.preventDefault();

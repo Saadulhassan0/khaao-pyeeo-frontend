@@ -12,9 +12,9 @@ export default function AdminCorporatesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadCorporates() {
+  async function loadCorporates(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/admin/corporates");
       setCorporates(result.data || []);
       setError("");
@@ -25,7 +25,7 @@ export default function AdminCorporatesPage() {
     }
   }
 
-  useInitialLoad(loadCorporates);
+  useInitialLoad(loadCorporates, true);
 
   const filteredCompanies = useMemo(() => {
     return corporates.filter((company) => {

@@ -45,9 +45,9 @@ export default function CustomerSubscriptionPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadSubscriptions() {
+  async function loadSubscriptions(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       setError("");
       const result = await apiRequest("/subscriptions/my");
       setSubscriptions(Array.isArray(result.data) ? result.data : []);
@@ -58,7 +58,7 @@ export default function CustomerSubscriptionPage() {
     }
   }
 
-  useInitialLoad(loadSubscriptions);
+  useInitialLoad(loadSubscriptions, true);
 
   function handlePayNow(subscription) {
     navigate("/payment-information", {
@@ -120,7 +120,8 @@ export default function CustomerSubscriptionPage() {
         )}
 
         {subscriptions.map((subscription) => {
-          const label = statusLabel(subscription.status);
+          const awaiting = subscription.status === "pending" && subscription.paymentStatus !== "Verified";
+          const label = awaiting ? "Awaiting payment" : statusLabel(subscription.status);
           const isActive = String(subscription.status || "").toLowerCase() === "active";
           const mealSchedule = Array.isArray(subscription.mealSchedule)
             ? subscription.mealSchedule
@@ -132,7 +133,7 @@ export default function CustomerSubscriptionPage() {
             paymentStatus !== "Verified";
 
           return (
-            <div key={subscription._id}>
+            <div id={"record-"+subscription._id} key={subscription._id}>
               <CustomerSubscriptionSubscriptionCard
                 formatDate={formatDate}
                 subscription={subscription}
@@ -163,7 +164,9 @@ export default function CustomerSubscriptionPage() {
                 )}
 
                 <p className="customer-subscription-note">
-                  Payment status is updated separately after administrator verification.
+                  {awaiting
+                    ? "Your subscription and delivery dates start when the administrator verifies payment."
+                    : "The administrator reviews payment proof on the Payments page."}
                 </p>
               </section>
 
@@ -175,9 +178,7 @@ export default function CustomerSubscriptionPage() {
 
                 <p className="customer-subscription-note">
                   Your subscription status is <strong>{label}</strong>.
-                  {isActive
-                    ? " Your subscription has been activated by the administrator."
-                    : " Your subscription is awaiting administrator action."}
+                  {isActive && " Your subscription has been activated by the administrator."}
                 </p>
               </section>
             </div>

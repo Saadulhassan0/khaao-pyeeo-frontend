@@ -54,9 +54,9 @@ export default function CustomerDashboardPage() {
   const [verifyMessage, setVerifyMessage] = useState("");
   const [verifying, setVerifying] = useState(false);
 
-  async function loadDashboard() {
+  async function loadDashboard(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       setError("");
 
       const [subsResult, ordersResult, deliveriesResult] = await Promise.allSettled([
@@ -65,30 +65,13 @@ export default function CustomerDashboardPage() {
         apiRequest("/deliveries/my"),
       ]);
 
-      setSubscriptions(
-        subsResult.status === "fulfilled" && Array.isArray(subsResult.value.data)
-          ? subsResult.value.data
-          : [],
-      );
-      setOrders(
-        ordersResult.status === "fulfilled" && Array.isArray(ordersResult.value.data)
-          ? ordersResult.value.data
-          : [],
-      );
-      setDeliveries(
-        deliveriesResult.status === "fulfilled" && Array.isArray(deliveriesResult.value.data)
-          ? deliveriesResult.value.data
-          : [],
-      );
-
-      const allFailed =
-        subsResult.status === "rejected" &&
-        ordersResult.status === "rejected" &&
-        deliveriesResult.status === "rejected";
-
-      if (allFailed) {
-        setError(subsResult.reason?.message || "Unable to load dashboard data.");
-      }
+      const results = [subsResult, ordersResult, deliveriesResult];
+      const setters = [setSubscriptions, setOrders, setDeliveries];
+      results.forEach((result, index) => {
+        if (result.status === "fulfilled") setters[index](result.value.data || []);
+      });
+      const failure = results.find(result => result.status === "rejected");
+      if (failure) setError(failure.reason?.message || "Some dashboard data could not be updated.");
     } catch (err) {
       setError(err.message || "Unable to load dashboard data.");
     } finally {
@@ -96,7 +79,7 @@ export default function CustomerDashboardPage() {
     }
   }
 
-  useInitialLoad(loadDashboard);
+  useInitialLoad(loadDashboard, true);
 
   async function handleResendVerification() {
     try {

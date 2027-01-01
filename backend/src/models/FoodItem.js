@@ -1,3 +1,4 @@
+import { invalidateOnWrite } from "../services/publicCache.js";
 import mongoose from "mongoose";
 
 const foodItemSchema = new mongoose.Schema(
@@ -37,4 +38,5 @@ const foodItemSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+invalidateOnWrite(foodItemSchema, "plans");
 export default mongoose.model("FoodItem", foodItemSchema);

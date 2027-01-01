@@ -3,7 +3,7 @@ import { activate } from "./activate.js";
 import Order from "../models/Order.js";
 import Subscription from "../models/Subscription.js";
 import { isValidObjectId } from "mongoose";
-import { businessDay, computeEndDate } from "./businessDay.js";
+import { initialTerm } from "./subscriptionTerm.js";
 
 // Resolve old reference-only payments against the same customer.
 export async function resolveBooking(customer, { orderId, subscriptionId, bookingReference }) {
@@ -41,6 +41,8 @@ export async function resolveBooking(customer, { orderId, subscriptionId, bookin
     return null;
   return {
     subscription: sub._id,
+    customer: sub.customer,
+    duration: sub.duration,
     reference: sub.bookingReference,
     amount: sub.price,
     paid: sub.paymentStatus === "Verified",
@@ -48,22 +50,20 @@ export async function resolveBooking(customer, { orderId, subscriptionId, bookin
 }
 
 export async function applyDecision(target, status) {
-  const filter = target.order ? { order: target.order } : { _id: target.subscription };
-  const subs = await Subscription.find({ ...filter, bookingReference: target.reference });
-  for (const sub of subs) {
-    if (
-      status === "Verified" &&
-      sub.paymentStatus !== "Verified" &&
-      sub.startDate < businessDay()
-    ) {
-      sub.startDate = businessDay();
-      sub.endDate = computeEndDate(sub.startDate, sub.duration);
-    }
-    sub.paymentStatus = status;
-    await sub.save();
+  if (!target.order) {
+    const verified = status === "Verified";
+    const term = initialTerm(target.duration, verified);
+    if (verified && await Subscription.exists({ customer: target.customer, status: "expired" }))
+      term.reactivatedAt = new Date();
+    const sub = await Subscription.findOneAndUpdate({
+      _id: target.subscription, customer: target.customer, bookingReference: target.reference,
+      price: target.amount, paymentStatus: { $ne: "Verified" },
+      status: { $in: ["pending", "active", "paused"] },
+    }, { $set: { paymentStatus: status, ...term } },
+    { returnDocument: "after", runValidators: true });
+    if (!sub) throw Object.assign(new Error("Subscription changed. Refresh Payments."), {status:409});
+    return verified ? [sub] : [];
   }
-
-  if (!target.order) return [];
   const verified = status === "Verified";
   const order = await Order.findOneAndUpdate(
     { _id:target.order, status:{$ne:"cancelled"}, paymentStatus:{$nin:["paid","refunded"]} },

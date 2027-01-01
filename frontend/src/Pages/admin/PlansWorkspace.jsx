@@ -42,7 +42,7 @@ export default function PlansWorkspace({
       ) : (
         <section className="admin-plan-grid">
           {plans.map((plan) => (
-            <article className="admin-plan-card" key={plan.id}>
+            <article className="admin-plan-card" id={"record-"+plan._id} key={plan.id}>
               <div className="admin-plan-card-header">
                 <div>
                   <span className="admin-plan-label">{plan.id}</span>

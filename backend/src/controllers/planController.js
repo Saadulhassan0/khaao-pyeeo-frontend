@@ -1,27 +1,20 @@
 import { catalogue, validatePlan } from "../services/planSchedule.js";
 import Plan from "../models/Plan.js";
 
-export const getPublicPlans = async (req, res) => {
-  try {
-    if (req.query.summary === "1") {
-      const plans = await Plan.find({active:true}).sort({weeklyPrice:1}).lean();
-      const data = await catalogue(plans,false,true);
-      return res.json({plans:data.plans.map(({id,name,description,cover})=>({id,name,description,cover}))});
-    }
-    const plans = await Plan.find({ active: true }).sort({ name: 1 }).lean();
-    const data = await catalogue(plans, false);
+import { publicRead } from "../services/publicCache.js";
 
-    res.status(200).json({
-      success: true,
-      count: data.plans.length,
-      ...data,
+export const getPublicPlans = async (req, res, next) => {
+  try {
+    const summary = req.query.summary === "1";
+    const result = await publicRead("plans:"+summary, async () => {
+      const plans = await Plan.find({active:true}).sort(summary ? {weeklyPrice:1} : {name:1}).lean();
+      const data = await catalogue(plans,false,summary);
+      if (summary) return {plans:data.plans.map(({id,name,description,cover})=>({id,name,description,cover}))};
+      return {success:true, count:data.plans.length, ...data};
     });
+    res.set("Cache-Control","no-store").json(result);
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Failed to fetch plans.",
-      error: error.message,
-    });
+    next(error);
   }
 };
 

@@ -7,16 +7,18 @@ import { apiRequest } from "../../services/apiClient";
 import "../../styles/layouts/admin-subscriptions.css";
 
 function AdminSubscriptionsPage() {
+  const [today, setToday] = useState("");
   const [subscriptions, setSubscriptions] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadSubscriptions() {
+  async function loadSubscriptions(background = false) {
     try {
-      setLoading(true);
+      if (background !== true) setLoading(true);
       const result = await apiRequest("/subscriptions");
+      setToday(dateInputValue(result.businessDate));
       setSubscriptions(result.data || []);
       setError("");
     } catch (err) {
@@ -26,7 +28,7 @@ function AdminSubscriptionsPage() {
     }
   }
 
-  useInitialLoad(loadSubscriptions);
+  useInitialLoad(loadSubscriptions, true);
 
   const filteredSubscriptions = useMemo(() => {
     return subscriptions.filter((subscription) => {
@@ -98,7 +100,7 @@ function AdminSubscriptionsPage() {
     if (!subscription.endDate) return null;
     if (subscription.status !== "active") return null;
     const end = new Date(subscription.endDate).getTime();
-    const now = Date.now();
+    const now = Date.parse(today);
     const diff = Math.ceil((end - now) / (1000 * 60 * 60 * 24));
     return diff;
   }
@@ -145,6 +147,7 @@ function AdminSubscriptionsPage() {
 
         <div className="admin-subscriptions-table-wrap">
           <SubscriptionTable
+            today={today}
             subscriptions={subscriptions}
             loading={loading}
             filteredSubscriptions={filteredSubscriptions}
@@ -156,8 +159,8 @@ function AdminSubscriptionsPage() {
         </div>
 
         <p className="customer-subscription-note">
-          Set the start and end dates, then choose a status. Payment verification is managed on the
-          Payments page.
+          Verify payment on the Payments page to start the subscription. To reactivate a paid plan,
+          set both dates and choose an end date after today. The end date is excluded from delivery.
         </p>
       </section>
     </div>

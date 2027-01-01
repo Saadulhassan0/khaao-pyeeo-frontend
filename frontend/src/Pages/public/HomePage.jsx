@@ -32,15 +32,23 @@ export default function HomePage() {
   const [available,setAvailable] = useState([]);
   const [settings, setSettings] = useState(fallback);
 
+  const [attempt,retry] = useState(0);
+  const [failed,setFailed] = useState([]);
   useEffect(() => {
-    apiRequest("/plans?summary=1").then(result=>setAvailable(result.plans)).catch(()=>{});
-    fetchPublicWebsiteSettings(true)
-      .then((data) => {
-        document.title = data.websiteTitle || APP_CONFIG.brandName;
-        setSettings({ ...fallback, ...data });
-      })
-      .catch(() => {});
-  }, []);
+    let active = true;
+    const failure = part => {
+      if (active) setFailed(old => [...old,part]);
+    };
+    apiRequest("/plans?summary=1").then(result=>{
+      if (active) setAvailable(result.plans);
+    }).catch(()=>failure("meal plans"));
+    fetchPublicWebsiteSettings(true).then(data=>{
+      if (!active) return;
+      document.title = data.websiteTitle || APP_CONFIG.brandName;
+      setSettings({ ...fallback, ...data });
+    }).catch(()=>failure("business details"));
+    return () => { active = false; };
+  }, [attempt]);
 
   const phoneHref = settings.phone ? `tel:${settings.phone.replace(/[^+\d]/g, "")}` : "";
 
@@ -64,6 +72,8 @@ export default function HomePage() {
   });
   return (
     <HomeSections
+      loadError={failed.join(" and ")}
+      retry={()=>{setFailed([]);retry(n=>n+1);}}
       plans={[...published, cards[3]]}
       steps={customize(steps, "step", settings.landing)}
       benefits={customize(benefits, "benefit", settings.landing)}

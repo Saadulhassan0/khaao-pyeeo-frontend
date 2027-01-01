@@ -1,6 +1,7 @@
 import Today from "../customer/Today";
 import CorporateSummary from "./CorporateSummary";
-import { useEffect, useState } from "react";
+import { useInitialLoad } from "../../hooks/useInitialLoad";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Building2, Users, Truck, CalendarDays, ClipboardList, MailWarning } from "lucide-react";
 import "../../styles/layouts/customer.css";
@@ -20,32 +21,17 @@ export default function CorporateDashboardPage() {
   const [verifyMessage, setVerifyMessage] = useState("");
   const [verifying, setVerifying] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-
-    const loadDashboard = async () => {
-      try {
-        const result = await apiRequest("/corporate/dashboard");
-
-        if (active) {
-          setDashboard(result.data);
-          setError("");
-        }
-      } catch (err) {
-        if (active) {
-          setError(err.message || "Unable to load corporate dashboard.");
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-
-    loadDashboard();
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  useInitialLoad(async () => {
+    try {
+      const result = await apiRequest("/corporate/dashboard");
+      setDashboard(result.data);
+      setError("");
+    } catch (err) {
+      setError(err.message || "Unable to load corporate dashboard.");
+    } finally {
+      setLoading(false);
+    }
+  }, true);
 
   async function handleResendVerification() {
     try {

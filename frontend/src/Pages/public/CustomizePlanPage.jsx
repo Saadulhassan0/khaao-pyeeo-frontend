@@ -1,4 +1,5 @@
-import { useEffect, useState, useRef } from "react";
+import { useInitialLoad } from "../../hooks/useInitialLoad";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
 import { apiRequest } from "../../services/apiClient";
@@ -19,25 +20,21 @@ export default function CustomizePlanPage() {
     [busy, lock] = useState(false);
   const [seed, edit] = useState({});
   const attempt = useRef({});
-  const [version, refresh] = useState(0);
-  useEffect(() => {
-    let last = 0;
-    async function load() {
-      const n = ++last;
-      try {
-        const result = await apiRequest(endpoint + (admin ? "" : "/my"));
-        if (n === last) setList(result.data);
-      } catch (e) {
-        if (n === last) say(e.message);
+  const [loadError, setLoadError] = useState("");
+  const sequence = useRef(0);
+  async function load() {
+    const id = ++sequence.current;
+    try {
+      const result = await apiRequest(endpoint + (admin ? "" : "/my"));
+      if (id === sequence.current) {
+        setList(result.data);
+        setLoadError("");
       }
+    } catch (e) {
+      if (id === sequence.current) setLoadError(e.message);
     }
-    load();
-    window.addEventListener("kp:update", load);
-    return () => {
-      last++;
-      window.removeEventListener("kp:update", load);
-    };
-  }, [admin, version]);
+  }
+  useInitialLoad(load,true);
   async function submit(e) {
     e.preventDefault();
     if (busy) return;
@@ -63,7 +60,7 @@ export default function CustomizePlanPage() {
       attempt.current = {};
       edit({});
       form.reset();
-      refresh((v) => v + 1);
+      load();
       say("Request " + data.reference + " saved. We’ll notify you when it’s reviewed.");
     } catch (err) {
       say(err.message);
@@ -150,13 +147,14 @@ export default function CustomizePlanPage() {
       )}
       <p role="status">{notice}</p>
       <h2>{admin ? "Customization requests" : "Your requests"}</h2>
-      {!list.length && <p>No requests to display.</p>}
+      {loadError && <p role="alert">{loadError} <button type="button" onClick={load}>Retry</button></p>}
+      {!loadError && !list.length && <p>No requests to display.</p>}
       {list.map((r) => (
         <Review
           key={r._id + r.updatedAt}
           r={r}
           admin={admin}
-          refresh={() => refresh((v) => v + 1)}
+          refresh={() => load()}
           reuse={() => {
             edit({ ...r, _id: Date.now() });
             window.scrollTo(0, 0);
